@@ -180,6 +180,9 @@ def fill_real(R):
     rel = lambda p: os.path.relpath(p, ROOT).replace(os.sep, "/") if p else None
     if R.get("done") == R["from"] and R.get("img") and os.path.exists(os.path.join(ROOT, R["img"])):
         return False
+    if not have("yt-dlp", "ffmpeg") and (R["from"].startswith("ytsearch:") or yt_id(R["from"])):
+        print("  yt-dlp/ffmpeg 없음 → 다음 실행에서", R["from"])
+        return False
     os.makedirs(REAL_DIR, exist_ok=True)
     base = os.path.join(REAL_DIR, hashlib.sha1(R["from"].encode()).hexdigest()[:12])
     print("real:", R["from"])
