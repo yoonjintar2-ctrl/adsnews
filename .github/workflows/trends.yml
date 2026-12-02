@@ -22,7 +22,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Share-card renderer
-        run: pip install -q playwright pillow || true
+        run: |
+          pip install -q playwright pillow yt-dlp || true
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || true
       - name: Refresh every 5 minutes
         run: |
           git config user.name "ad-radar-bot"
@@ -36,12 +38,13 @@ jobs:
             python scripts/fill_desc.py || echo "desc failed"
             python scripts/brand_news.py || echo "bnews failed"
             python scripts/fill_og.py || echo "og failed"
+            timeout 600 python scripts/fetch_real.py || echo "real failed"
             python scripts/archive_brief.py || echo "archive failed"
             python scripts/make_puzzle.py || echo "puzzle failed"
             python scripts/make_share.py || echo "share failed"
             python scripts/archive_edition.py || echo "edition failed"
             python scripts/make_seo.py || echo "seo failed"
-            git add live.json data.json editorials.json puzzle.json featured.json people.json trendnotes.json img s archive e sitemap.xml rss.xml
+            git add live.json data.json jipiltae.json gemini.json editorials.json puzzle.json featured.json people.json trendnotes.json img s archive e sitemap.xml rss.xml
             if ! git diff --cached --quiet; then
               git commit -q -m "실시간 트렌드 $(TZ=Asia/Seoul date '+%m/%d %H:%M')"
               for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 5; done

@@ -1168,6 +1168,7 @@ body,button,input,select,textarea{font-family:var(--serif)}
 .jp-pend b{color:var(--ink)}
 .toon-by{font-size:.72rem;color:var(--faint);white-space:nowrap}
 .toon-by::before{content:"· "}
+figcaption>.toon-by:first-child::before{content:none}
 /* 오늘의 캠페인: 두 분석을 같은 너비·같은 글자 크기로 */
 .cm-rv2{grid-column:1 / -1!important;margin-top:16px!important}
 .rv2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
@@ -1441,6 +1442,35 @@ body:not(.r4-ok) .np-row4 .r4{max-height:26rem;overflow:hidden}
   .np-row4 #fol{height:auto;max-height:calc(7*var(--ci))}
   .np-row4 .mlab[hidden]{display:none}
 }
+
+/* v41 (발행인 12/03): 실제 광고 이미지·영상 컷, 온라인 반응, 점심 메뉴 */
+.toon-im.real img{object-fit:cover;filter:none}
+.toon-im.real .toon-tag{background:#1a1a1a;color:#f4f4f2}
+.toon-by a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cm-cr{position:absolute;right:6px;bottom:4px;font-style:normal;font-size:.62rem;color:#fff;background:rgba(0,0,0,.55);padding:1px 5px;z-index:2}
+.cm-re{margin-top:14px;padding-top:10px;border-top:2px solid var(--ink)}
+.cm-re-n{margin:6px 0 0;font-size:.7rem;color:var(--faint)}
+.reacts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+.reacts li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:.86rem;line-height:1.55;padding-left:10px;border-left:2px solid var(--ink)}
+.reacts .rq{color:var(--ink)}
+.reacts .rs{font-size:.68rem;color:var(--faint)}
+.reacts .rs a{color:inherit}
+.reacts.lv{margin-top:6px}
+.reacts.lv li{font-size:.8rem;border-left-width:1.5px}
+.a-lunch{border-top:3px double var(--ink);margin-top:22px;padding-top:12px}
+.lunch{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+.lu-ph{margin:0;position:relative}
+.lu-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--ink)}
+.lu-ph figcaption{font-size:.66rem;color:var(--faint);margin-top:3px}
+.lu-ph figcaption a{color:inherit}
+.lu-noimg{aspect-ratio:4/3;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:1.6rem}
+.lu-k{margin:0;font-size:.74rem;font-weight:700;color:var(--red,#b3261e)}
+.lu-t h3{margin:2px 0 4px;font-family:var(--serif);font-size:1.7rem;font-weight:900;line-height:1.2}
+.lu-h{margin:0 0 6px;font-weight:700;font-size:.98rem}
+.lu-b{margin:0;font-size:.92rem;line-height:1.75;text-align:justify}
+.lu-s{margin:8px 0 0;font-size:.72rem;color:var(--faint)}
+.lu-s a{color:inherit}
+@media (max-width:620px){.lunch{grid-template-columns:1fr}.lu-t h3{font-size:1.45rem}}
 </style>
 
 <meta name="description" content="광고 뉴스·마케팅 뉴스를 매일 아침 한 장에. 오늘의 광고 캠페인 분석, 신규 광고·광고 모델 소식, 마케팅 트렌드, 월별 마케팅 캘린더, 광고 용어 사전까지 — 노른자만 골라 떠먹여 드리는 광고인의 신문.">
@@ -1600,6 +1630,10 @@ window.__keep=function(fn){return fn()};
     <div class="kick"><h2 id="k-road">마케팅 이슈 로드맵</h2><span>앞으로 3개월 · 옆으로 밀면 더 보여요 · 누르면 상세</span></div>
     <div class="rg-wrap" id="rmwrap"><div class="rg" id="roadmap"></div></div>
   </section>
+  <section class="np-sec a-lunch" id="a-lunch" aria-labelledby="k-lunch" hidden>
+    <div class="kick"><h2 id="k-lunch">오늘의 점심 메뉴</h2><span id="lunchsub">금로동 과장이 고른 한 그릇</span></div>
+    <div class="lunch" id="lunch"></div>
+  </section>
   <div class="play-row">
   <section class="np-sec a-puz" aria-labelledby="k-puz">
     <div class="kick"><h2 id="k-puz">광고 낱말 퍼즐</h2><span id="pzsub">광고 용어로 만든 낱말 퍼즐 · 출제 금로동 과장</span></div>
@@ -1645,7 +1679,12 @@ window.__keep=function(fn){return fn()};
 </div>
 
 <script>
-function boot(D){ setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}catch(e){}},0);
+function renderLunch(D){var L=D.lunch,el=document.getElementById('lunch'),sec=document.getElementById('a-lunch');if(!el||!L||!L.food||!L.story)return;
+  var e=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var pic=L.img?'<figure class="lu-ph"><img src="'+e(L.img)+'" alt="'+e(L.food)+'"><figcaption>사진 '+(L.creditUrl?'<a href="'+e(L.creditUrl)+'" target="_blank" rel="noopener">'+e(L.credit||'출처')+'</a>':e(L.credit||''))+'</figcaption></figure>':'<figure class="lu-ph lu-noimg"><span>'+e(L.food)+'</span></figure>';
+  el.innerHTML=pic+'<div class="lu-t"><p class="lu-k">'+e(L.kind||'오늘의 한 그릇')+'</p><h3>'+e(L.food)+'</h3>'+(L.title?'<p class="lu-h">'+e(L.title)+'</p>':'')+'<p class="lu-b">'+e(L.story)+'</p>'+((L.sources||[]).length?'<p class="lu-s">'+L.sources.slice(0,3).map(function(x){return '<a href="'+e(x.url)+'" target="_blank" rel="noopener">'+e(x.t)+' ↗</a>'}).join(' · ')+'</p>':'')+'</div>';
+  sec.hidden=false;}
+function boot(D){ try{renderLunch(D)}catch(e){} setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}catch(e){}},0);
   window.AD_DATA=D;
   var $ = function(id){return document.getElementById(id)};
   var esc = function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -1720,6 +1759,9 @@ function boot(D){ setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}ca
   // 실시간 이슈: 최신순(날짜 → 올라온 시각). 관심 분야는 순서를 바꾸지 않고 표시만
   function liveKey(i){var m=String(i.date||'').match(/(\d+)\.(\d+)/),t=new Date(nowMs()+9*36e5),y=t.getUTCFullYear();if(!m)return '';var mo=+m[1];if(mo>t.getUTCMonth()+2)y--;return y+'-'+('0'+mo).slice(-2)+'-'+('0'+m[2]).slice(-2)+' '+(i.at||'')}
   function liveSorted(){return (D.live||[]).map(function(x,i){return {x:x,i:i,k:liveKey(x),f:liked(x.tags)}}).sort(function(a,b){return a.k<b.k?1:a.k>b.k?-1:a.i-b.i})}
+  /* 실시간 이슈·오늘의 캠페인: 필진 의견 대신 온라인에서 사람들 반응(발행인 12/03) */
+  function reactsHtml(L,cls){L=(L||[]).filter(function(r){return r&&r.t});if(!L.length)return '';
+    return '<ul class="reacts'+(cls?' '+cls:'')+'">'+L.map(function(r){return '<li><span class="rq">“'+esc(r.t)+'”</span>'+(r.src?'<span class="rs">'+(r.url?link(r.url,esc(r.src)):esc(r.src))+'</span>':'')+'</li>'}).join('')+'</ul>'}
   function liveIns(i){
     // 기자마다 관심 있는 이슈에만 한마디를 단다. 단 사람만 보여 주고, 아무도 안 달면 상자도 없다.
     function one(cls,av,name,x){return '<div class="ins '+cls+'"><span class="ins-ph">'+av+'</span><p class="op"><b>'+name+'</b>'+esc(x)+'</p></div>'}
@@ -1753,7 +1795,7 @@ function boot(D){ setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}ca
     $('live').innerHTML = liveSorted().map(function(o,k){var i=o.x, tg=false, pc3=false; // 한마디는 접지 않고 모두 펼친다
       var img = i.photo ? '<img class="thumb" src="'+esc(i.photo)+'" alt="" referrerpolicy="no-referrer" onerror="var a=this.closest(\'.news\');a&&a.classList.add(\'noimg\');this.remove()">' : '';
       return '<article class="news'+(img?'':' noimg')+(o.f?' fav':'')+(tg?' tg':'')+(pc3?' pc3':'')+'">'+img+'<div class="nt"><div class="meta">'+(heat[i.hot]?'<span class="heat h'+i.hot+'">'+heat[i.hot]+'</span>':'')+'<span class="c">'+esc((i.tags||[i.cat]).slice(0,2).join('·'))+'</span><span>'+esc(i.date)+(i.at?' '+esc(i.at):'')+'</span></div>'+
-        (tg?'<div class="hrow"><h3>'+link(i.url,esc(i.title))+'</h3><button type="button" class="ins-tg" aria-expanded="false" title="'+(JP_ON?'네 사람의 한마디 보기':RNAME+'의 한마디 보기')+'"><span class="ins-ph">'+REPORTER_BARE+'</span><i class="tg-bub" aria-hidden="true"><b></b><b></b><b></b></i>'+(JP_ON?'<i class="tg-jp" aria-hidden="true">'+JP_AV+'</i><i class="tg-jp tg-gk" aria-hidden="true">'+GK_AV+'</i><i class="tg-jp tg-gm" aria-hidden="true">'+GM_AV+'</i>':'')+'</button></div>':'<h3>'+link(i.url,esc(i.title))+'</h3>')+'<p>'+esc(i.summary)+'</p>'+(JP_ON?liveIns(i):i.insight?'<div class="ins"><span class="ins-ph">'+REPORTER_BARE+'</span><p class="op"><b>'+RNAME+'의 한마디</b>'+esc(i.insight)+'</p></div>':'')+'</div></article>';
+        (tg?'<div class="hrow"><h3>'+link(i.url,esc(i.title))+'</h3><button type="button" class="ins-tg" aria-expanded="false" title="'+(JP_ON?'네 사람의 한마디 보기':RNAME+'의 한마디 보기')+'"><span class="ins-ph">'+REPORTER_BARE+'</span><i class="tg-bub" aria-hidden="true"><b></b><b></b><b></b></i>'+(JP_ON?'<i class="tg-jp" aria-hidden="true">'+JP_AV+'</i><i class="tg-jp tg-gk" aria-hidden="true">'+GK_AV+'</i><i class="tg-jp tg-gm" aria-hidden="true">'+GM_AV+'</i>':'')+'</button></div>':'<h3>'+link(i.url,esc(i.title))+'</h3>')+'<p>'+esc(i.summary)+'</p>'+(i.reacts?reactsHtml(i.reacts,'lv'):'')+(false?liveIns(i):false&&i.insight?'<div class="ins"><span class="ins-ph">'+REPORTER_BARE+'</span><p class="op"><b>'+RNAME+'의 한마디</b>'+esc(i.insight)+'</p></div>':'')+'</div></article>';
     }).join('');
   }
 
@@ -1833,6 +1875,7 @@ function boot(D){ setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}ca
   function openModal(html,wide){$('mbody').innerHTML=html;$('modal').firstElementChild.classList.toggle('wide',!!wide);$('modal').hidden=false;$('mclose').focus();}
   // 만평 그림: GPT 이미지(img)가 있으면 그것을, 없으면 금기자가 그린 SVG를 쓴다. 말풍선 글은 그림 위에 얹는다
   function toonInner(T){if(!T)return '';
+    if(T.img&&T.real)return '<span class="toon-im real"><img src="'+esc(T.img)+'" alt="'+esc(T.caption||'광고 장면')+'" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=window.__toonSvg||\'\'"><span class="toon-tag">'+(T.video?'광고 영상 컷':'광고 이미지')+'</span></span>';
     if(T.img)return '<span class="toon-im"><img src="'+esc(T.img)+'" alt="'+esc(T.caption||'광고늬우스 삽화')+'" onerror="this.parentNode.outerHTML=window.__toonSvg||\'\'">'+(T.bubble?'<span class="toon-bub'+(/^(tl|tr|bl|br)$/.test(T.bubblePos||'')?' p-'+T.bubblePos:'')+'">'+esc(T.bubble)+'</span>':'')+'<span class="toon-tag">광고늬우스 삽화</span></span>';
     return T.svg&&/^<svg[\s>]/.test(T.svg)&&!/<script|on\w+=|javascript:|<foreignObject/i.test(T.svg)?T.svg:''}
   window.__toonSvg=(D.brief.cartoon&&D.brief.cartoon.svg)||'';
@@ -1887,11 +1930,15 @@ function boot(D){ setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}ca
   $('mclose').addEventListener('click',function(){$('modal').hidden=true});
   $('modal').addEventListener('click',function(e){if(e.target.id==='modal')$('modal').hidden=true});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')$('modal').hidden=true});
-  var TC=D.brief.cartoon, TCby='삽화 '+RNAME;
+  /* 실제 광고 이미지·영상 컷이 있으면 그걸 먼저(출처 작게), 없을 때만 3D·삽화 (발행인 12/03) */
+  function realT(R,cap){return (R&&R.img)?{img:R.img,video:R.video,real:1,caption:R.caption||cap||''}:null}
+  function creditHtml(R){return R?'<span class="toon-by">출처 '+(R.from?'<a href="'+esc(R.from)+'" target="_blank" rel="noopener">'+esc(R.credit||'원문')+'</a>':esc(R.credit||''))+'</span>':''}
+  var TC=D.brief.cartoon, TCby='삽화 '+RNAME, TCreal=null;
   if(JP_ON&&JP.cartoon&&JP.cartoon.img&&JP.cartoon.for===ED_DATE){TC={img:JP.cartoon.img,caption:JP.cartoon.caption,bubble:JP.cartoon.bubble,bubblePos:JP.cartoon.bubblePos,svg:(D.brief.cartoon||{}).svg};TCby='삽화 '+JPN;}
+  if(realT(D.brief.real)){TCreal=D.brief.real;TC=Object.assign(realT(D.brief.real),{svg:(D.brief.cartoon||{}).svg});}
   var TCin=toonInner(TC);
   if(TCin){
-    $('toon').innerHTML=TCin+'<figcaption>'+(TC.caption?esc(TC.caption)+' ':'')+'<span class="toon-by">'+esc(TCby)+'</span></figcaption>';$('toon').hidden=false;$('toon').parentElement.classList.add('has-toon');
+    $('toon').innerHTML=TCin+'<figcaption>'+(TC.caption?esc(TC.caption)+' ':'')+(TCreal?creditHtml(TCreal):'<span class="toon-by">'+esc(TCby)+'</span>')+'</figcaption>';$('toon').hidden=false;$('toon').parentElement.classList.add('has-toon');
     var ti=$('toon').querySelector('img'); if(ti) ti.addEventListener('load',function(){layoutEditorial();if(typeof balance==='function')setTimeout(balance,30)});
   }
   layoutEditorial(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layoutEditorial);
@@ -1901,9 +1948,9 @@ function boot(D){ setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}ca
   (function(){var el=$('jped'); if(!JP_ON||!el) return;
     function mini(E,name,av,byline,id){
       if(!(E&&E.date===ED_DATE&&E.body)) return window.__ED?'':'<article class="mini pend"><p class="mini-k">'+esc(name)+'</p><p class="jp-pend"><span class="jp-av">'+av+'</span><span><b>'+name+'</b>의 미니 사설은 준비 중이에요.</span></p></article>';
-      var C=E.cartoon, Cin=C?toonInner(C):'';
+      var C=realT(E.real)||E.cartoon, Cin=C?toonInner(C):'';
       return '<article class="mini" id="mini-'+id+'"><div class="mini-hd"><p class="mini-k">'+esc(name)+'</p>'+cpl('mini-'+id,'이 미니 사설 링크 복사')+'</div><h3>'+esc(E.headline)+'</h3>'+(E.lede?'<p class="mini-l">'+esc(E.lede)+'</p>':'')+
-        (Cin?'<figure class="toon mini-toon">'+Cin+'<figcaption>'+(C.caption?esc(C.caption)+' ':'')+'<span class="toon-by">삽화 '+esc(C.by||JPN)+'</span></figcaption></figure>':'')+
+        (Cin?'<figure class="toon mini-toon">'+Cin+'<figcaption>'+(C.caption?esc(C.caption)+' ':'')+(C.real?creditHtml(E.real):'<span class="toon-by">삽화 '+esc(C.by||JPN)+'</span>')+'</figcaption></figure>':'')+
         '<p class="mini-b">'+esc(E.body)+'</p>'+jpSrc(E.sources)+byline+'</article>';
     }
     var GE=(D.gm||{}).editorial;
@@ -2099,7 +2146,7 @@ function boot(D){ setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}ca
     var rest=prefSort(all.filter(function(c){return c!==main}),function(c){return c.tags}).slice(0,12);
     if(CAMP_ARC&&CAMP_ARC.main){main=CAMP_ARC.main;rest=(CAMP_ARC.picks||[]).slice(0,4);
       $('kcampsub').innerHTML=esc(fmtEd(CAMP_ARC.date))+'자 캠페인 · <a href="#camp" id="campToday">오늘 캠페인 보기</a>';}
-    else $('kcampsub').textContent=(JP_ON&&D.db&&D.db.turns&&D.db.turns.length)?(/지필태|제민아|김그록/.test(JPN+GMN+GKN)?'AI 4대장의 썰전':'필진 4인의 썰전'):'캠페인 읽기';
+    else $('kcampsub').textContent='광고와 온라인 반응';
     campRest=rest;
     var yt=function(c){return c.yt?'<a class="cyt" href="https://www.youtube.com/results?search_query='+encodeURIComponent(c.yt)+'" target="_blank" rel="noopener">영상 보기 ↗</a>':''};
     var rv=main.review||main.why||'';
@@ -2107,21 +2154,12 @@ function boot(D){ setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}ca
     // 지난 호에서 끝내 실리지 않은 분석은 '준비 중' 대신 칸을 뺀다
     var jpRvSec=(jpRvOk||!window.__ED)?'<section class="rvb jp"><b class="cm-rv-h">'+JPN+'의 분석</b>'+(jpRvOk?'<p>'+esc(JP.campaign.review)+'</p>':'<p class="jp-pend-t">'+JPN+'의 분석은 준비 중이에요.</p>')+'<span class="rvby">'+JP_AV+'<b>'+JPN+'</b></span></section>':'';
     var mainHtml='<article class="cm">'+
-      '<a class="cm-img" href="'+esc(main.url)+'" target="_blank" rel="noopener" style="--c:'+esc(main.color||'#333')+'">'+(main.photo?'<img src="'+esc(main.photo)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span>'+esc(main.brand)+'</span></a>'+
+      '<a class="cm-img" href="'+esc(main.url)+'" target="_blank" rel="noopener" style="--c:'+esc(main.color||'#333')+'">'+((main.real&&main.real.img)||main.photo?'<img src="'+esc((main.real&&main.real.img)||main.photo)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span>'+esc(main.brand)+'</span>'+(main.real&&main.real.img&&main.real.credit?'<em class="cm-cr">출처 '+esc(main.real.credit)+'</em>':'')+'</a>'+
       '<div class="cm-t"><span class="cm-k"><b>'+esc(main.brand)+'</b><i>'+esc(main.date)+'</i>'+(medArr(main).length?'<i>'+esc(medArr(main).join(' · '))+'</i>':'')+'</span>'+
       '<h3>'+link(main.url,esc(main.title))+'</h3>'+(main.metric?'<span class="cm-m">'+esc(main.metric)+'</span>':'')+
-      '<p class="cm-s">'+esc(main.story||'')+'</p>'+yt(main)+'</div>'+
-      (JP_ON?
-        (debateHtml(main)?debateHtml(main)+lineageHtml(main)+'<details class="rv-more"><summary>각자의 분석 전문 보기</summary><div class="cm-rv cm-rv2"><div class="rv2'+(jpRvSec?'':' one')+'">'+
-          '<section class="rvb"><b class="cm-rv-h">'+RNAME+'의 분석</b>'+(rv?'<p>'+esc(rv)+'</p>':'<p class="jp-pend-t">'+(window.__ED?'이날은 분석이 실리지 않았어요.':'분석 준비 중')+'</p>')+'<span class="rvby">'+REPORTER_BARE+'<b>'+RNAME+'</b></span></section>'+
-          jpRvSec+
-        '</div>'+xPulse(main)+'</div></details>':
-        '<div class="cm-rv cm-rv2"><div class="rv2'+(jpRvSec?'':' one')+'">'+
-          '<section class="rvb"><b class="cm-rv-h">'+RNAME+'의 분석</b>'+(rv?'<p>'+esc(rv)+'</p>':'<p class="jp-pend-t">'+(window.__ED?'이날은 분석이 실리지 않았어요.':'분석 준비 중')+'</p>')+'<span class="rvby">'+REPORTER_BARE+'<b>'+RNAME+'</b></span></section>'+
-          jpRvSec+
-        '</div>'+xPulse(main)+'</div>'+lineageHtml(main))
-      :(rv?'<div class="cm-rv"><b class="cm-rv-h">'+RNAME+'의 한마디</b><div class="rv-cols"><p>'+esc(rv)+'</p>'+bylineHtml+'</div></div>':''))+
-      '</article>';
+      '<p class="cm-s">'+esc(main.story||'')+'</p>'+yt(main)+
+      (reactsHtml(main.reacts)?'<div class="cm-re"><b class="cm-rv-h">온라인 반응</b>'+reactsHtml(main.reacts)+'<p class="cm-re-n">기사·커뮤니티·영상 댓글에 실린 반응을 한 줄씩 옮겼어요</p></div>':'')+
+      '</div></article>';
     var picks=rest.slice(0,4).map(function(o){var c=o.x||o;return '<article class="cp">'+
       '<a class="cp-img" href="'+esc(c.url)+'" target="_blank" rel="noopener" style="--c:'+esc(c.color||'#555')+'">'+(c.photo?'<img src="'+esc(c.photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span>'+esc(c.brand)+'</span></a>'+
       '<span class="cp-k"><b>'+esc(c.brand)+'</b><i>'+esc(c.date)+'</i></span>'+
@@ -2204,7 +2242,7 @@ function boot(D){ setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}ca
     sec.hidden=false;
   })();
   // 오늘의 4컷 만평: 글(각본) 김그록 사원, 그림 지필태 대리(또는 그록). 원고는 grok.json에만 있다
-  (function(){var sec=$('a-strip'), el=$('strip'); if(!sec||!el) return; var G=D.gk||{}, S=G.strip, GK_START='2026-10-02';
+  (function(){var sec=$('a-strip'), el=$('strip'); if(!sec||!el||true) return; /* 4컷 만평 코너 제거(발행인 12/03) */ var G=D.gk||{}, S=G.strip, GK_START='2026-10-02';
     if(!(ED_DATE>=GK_START)) return;
     if(!S||S.date!==ED_DATE||!(S.panels||[]).length){ if(window.__ED){sec.hidden=true;return;} el.innerHTML='<p class="jp-pend-t">'+esc(GKN)+'의 4컷 만평은 준비 중이에요.</p>'; sec.hidden=false; return; }
     var P=S.panels.slice(0,4);
@@ -2611,7 +2649,8 @@ onData(function(){
     function X(d){return Math.round((d-t0)/DAY)*C}
     var h='<div class="rg-head" style="width:'+(LW+W)+'px"><div class="rg-corner" style="width:'+LW+'px;height:'+(C*3)+'px"></div><div class="rg-days" style="left:'+LW+'px;width:'+W+'px">';
     for(var k=0;k<nd;k++){var d=new Date(t0.getTime()+k*DAY),wd=d.getUTCDay(),dd=d.getUTCDate();
-      if(dd===1||k===0)h+='<span class="rg-mo" style="left:'+(k*C)+'px;height:'+(C*3)+'px">'+(d.getUTCMonth()+1)+'월'+(d.getUTCMonth()===0||k===0?' <small>'+d.getUTCFullYear()+'</small>':'')+'</span>';
+      var _mL=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)),_left=Math.round((_mL-d)/DAY);
+      if(dd===1||(k===0&&_left*C>=78))h+='<span class="rg-mo" style="left:'+(k*C)+'px;height:'+(C*3)+'px">'+(d.getUTCMonth()+1)+'월'+(d.getUTCMonth()===0||k===0||(dd===1&&k<5)?' <small>'+d.getUTCFullYear()+'</small>':'')+'</span>';
       h+='<span class="rg-d'+(wd===0?' sun':wd===6?' sat':'')+(d.getTime()===today.getTime()?' today':'')+'" style="left:'+(k*C)+'px;top:'+(C*1.5)+'px;width:'+C+'px;height:'+(C*1.5)+'px"><b>'+dd+'</b><i>'+WD[wd]+'</i></span>';}
     h+='</div></div>';
     LANES.forEach(function(L){
@@ -2755,7 +2794,7 @@ window.__vidUp=function(D){
   var map={};
   (function walk(o,d){if(!o||typeof o!=='object'||d>6)return;if(Array.isArray(o)){o.forEach(function(x){walk(x,d+1)});return}
     if(typeof o.img==='string'&&typeof o.video==='string')map[o.img.split('?')[0]]=o.video;
-    for(var k in o)if(o.hasOwnProperty(k)&&typeof o[k]==='object')walk(o[k],d+1)})({jp:D.jp,gm:D.gm,gk:D.gk,brief:D.brief,person:D.person},0);
+    for(var k in o)if(o.hasOwnProperty(k)&&typeof o[k]==='object')walk(o[k],d+1)})({jp:D.jp,gm:D.gm,gk:D.gk,brief:D.brief,person:D.person,campaigns:D.campaigns,trendNotes:D.trendNotes},0);
   if(!Object.keys(map).length)return;
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{rootMargin:'100px'}):null;
   [].slice.call(document.images).forEach(function(im){
