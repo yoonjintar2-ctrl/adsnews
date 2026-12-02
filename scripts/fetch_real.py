@@ -156,6 +156,24 @@ def domain_credit(u):
     return {"youtube.com": "YouTube", "youtu.be": "YouTube"}.get(d, d)
 
 
+def yt_search(q, must):
+    """광고 영상 주소를 모를 때: 유튜브 검색 1~5위 중 제목에 must 단어가 모두 든 첫 영상."""
+    if not have("yt-dlp"):
+        return None
+    try:
+        out = subprocess.run(["yt-dlp", "--flat-playlist", "--no-warnings", "--print", "%(id)s\t%(channel)s\t%(title)s", "ytsearch5:" + q],
+                             capture_output=True, text=True, timeout=90).stdout
+    except Exception:
+        return None
+    for line in out.splitlines():
+        vid, ch, title = (line.split("\t") + ["", ""])[:3]
+        if len(vid) == 11 and all(m.lower() in title.lower() for m in must):
+            print("  검색 →", vid, ch, title[:60])
+            yt_search.last = (ch or "").strip()
+            return "https://www.youtube.com/watch?v=" + vid
+    return None
+
+
 def fill_real(R):
     if not isinstance(R, dict) or not R.get("from"):
         return False
@@ -169,8 +187,15 @@ def fill_real(R):
         if os.path.exists(base + ".jpg"):
             jpg, mp4 = base + ".jpg", (base + ".mp4" if os.path.exists(base + ".mp4") else None)
         else:
-            v = yt_id(R["from"])
-            jpg, mp4 = youtube_media(v, base) if v else page_media(R["from"], base)
+            src = R["from"]
+            if src.startswith("ytsearch:"):
+                src = yt_search(src[9:], R.get("must") or []) or R.get("alt")
+                if not src:
+                    raise ValueError("no matching video and no alt")
+            v = yt_id(src)
+            jpg, mp4 = youtube_media(v, base) if v else page_media(src, base)
+            if src != R["from"]:
+                R["link"] = src
     except Exception as e:
         print("  실패:", str(e)[:150])
         R["tries"] = int(R.get("tries") or 0) + 1
@@ -180,7 +205,9 @@ def fill_real(R):
         R["video"] = rel(mp4)
     else:
         R.pop("video", None)
-    R.setdefault("credit", domain_credit(R["from"]))
+    if R.get("link") and "youtube.com" in R["link"] and getattr(yt_search, "last", ""):
+        R["credit"] = "YouTube · " + yt_search.last
+    R.setdefault("credit", domain_credit(R.get("link") or R["from"]))
     R["done"] = R["from"]
     return True
 

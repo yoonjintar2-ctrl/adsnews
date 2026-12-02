@@ -1932,7 +1932,7 @@ function boot(D){ try{renderLunch(D)}catch(e){} setTimeout(function(){try{window
   document.addEventListener('keydown',function(e){if(e.key==='Escape')$('modal').hidden=true});
   /* 실제 광고 이미지·영상 컷이 있으면 그걸 먼저(출처 작게), 없을 때만 3D·삽화 (발행인 12/03) */
   function realT(R,cap){return (R&&R.img)?{img:R.img,video:R.video,real:1,caption:R.caption||cap||''}:null}
-  function creditHtml(R){return R?'<span class="toon-by">출처 '+(R.from?'<a href="'+esc(R.from)+'" target="_blank" rel="noopener">'+esc(R.credit||'원문')+'</a>':esc(R.credit||''))+'</span>':''}
+  function creditHtml(R){return R?'<span class="toon-by">출처 '+((R.link||R.from)&&!/^ytsearch:/.test(R.link||R.from)?'<a href="'+esc(R.link||R.from)+'" target="_blank" rel="noopener">'+esc(R.credit||'원문')+'</a>':esc(R.credit||''))+'</span>':''}
   var TC=D.brief.cartoon, TCby='삽화 '+RNAME, TCreal=null;
   if(JP_ON&&JP.cartoon&&JP.cartoon.img&&JP.cartoon.for===ED_DATE){TC={img:JP.cartoon.img,caption:JP.cartoon.caption,bubble:JP.cartoon.bubble,bubblePos:JP.cartoon.bubblePos,svg:(D.brief.cartoon||{}).svg};TCby='삽화 '+JPN;}
   if(realT(D.brief.real)){TCreal=D.brief.real;TC=Object.assign(realT(D.brief.real),{svg:(D.brief.cartoon||{}).svg});}
@@ -2161,7 +2161,7 @@ function boot(D){ try{renderLunch(D)}catch(e){} setTimeout(function(){try{window
       (reactsHtml(main.reacts)?'<div class="cm-re"><b class="cm-rv-h">온라인 반응</b>'+reactsHtml(main.reacts)+'<p class="cm-re-n">기사·커뮤니티·영상 댓글에 실린 반응을 한 줄씩 옮겼어요</p></div>':'')+
       '</div></article>';
     var picks=rest.slice(0,4).map(function(o){var c=o.x||o;return '<article class="cp">'+
-      '<a class="cp-img" href="'+esc(c.url)+'" target="_blank" rel="noopener" style="--c:'+esc(c.color||'#555')+'">'+(c.photo?'<img src="'+esc(c.photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span>'+esc(c.brand)+'</span></a>'+
+      '<a class="cp-img" href="'+esc(c.url)+'" target="_blank" rel="noopener" style="--c:'+esc(c.color||'#555')+'">'+((c.real&&c.real.img)||c.photo?'<img src="'+esc((c.real&&c.real.img)||c.photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span>'+esc(c.brand)+'</span></a>'+
       '<span class="cp-k"><b>'+esc(c.brand)+'</b><i>'+esc(c.date)+'</i></span>'+
       '<h4>'+link(c.url,esc(c.title))+'</h4>'+
       '<span class="cp-m">'+esc(c.metric||(medArr(c).length?medArr(c).join(' · ')+' 집행':'')||(c.date?c.date+' 공개':''))+'</span>'+
