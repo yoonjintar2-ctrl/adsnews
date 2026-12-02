@@ -229,6 +229,10 @@ def fill_lunch(L):
     os.makedirs(LUNCH_DIR, exist_ok=True)
     used_p = os.path.join(LUNCH_DIR, "used.json")
     used = json.load(open(used_p)) if os.path.exists(used_p) else []
+    prev = [u for u in used if u.get("date") == L["date"] and u.get("food") == L["food"] and u.get("credit")]
+    if prev and os.path.exists(out):  # 원고가 다시 쓰여 칸이 지워졌으면 같은 사진을 다시 붙인다
+        L.update(img=rel, imgFor=L["food"], credit=prev[-1]["credit"], creditUrl=prev[-1].get("url", ""))
+        return True
     used_titles = {u.get("title") for u in used}
     terms = [t for t in [L.get("q"), L.get("qEn"), L.get("food"), (L.get("food") or "") + " food"] if t]
     for term in terms:
@@ -255,7 +259,7 @@ def fill_lunch(L):
             L["img"] = rel; L["imgFor"] = L["food"]
             L["credit"] = " · ".join(x for x in (artist, lic, "Wikimedia Commons") if x)
             L["creditUrl"] = ii.get("descriptionurl") or ""
-            used.append({"date": L["date"], "title": p.get("title"), "food": L["food"]})
+            used.append({"date": L["date"], "title": p.get("title"), "food": L["food"], "credit": L["credit"], "url": L["creditUrl"]})
             json.dump(used, open(used_p, "w"), ensure_ascii=False, indent=1)
             print("lunch:", L["food"], "→", p.get("title"))
             return True
