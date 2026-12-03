@@ -22,7 +22,8 @@ LUNCH_DIR = os.path.join(ROOT, "img", "lunch")
 
 
 def get(url, timeout=25, binary=False):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.6"})
+    ua = "adsnews-bot/1.0 (https://news.jintar.co.kr)" if "wikimedia.org" in url else UA
+    req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.6"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = r.read(25_000_000)
     if binary:
@@ -248,7 +249,7 @@ def strip_tags(t):
 
 
 def fill_lunch(L):
-    if not isinstance(L, dict) or not L.get("food") or not L.get("date"):
+    if not isinstance(L, dict) or not L.get("food") or not L.get("date") or int(L.get("tries") or 0) >= 4:
         return False
     out = os.path.join(LUNCH_DIR, L["date"] + ".jpg")
     rel = os.path.relpath(out, ROOT).replace(os.sep, "/")
@@ -269,7 +270,7 @@ def fill_lunch(L):
         try:
             pages = (json.loads(get(api)).get("query") or {}).get("pages") or {}
         except Exception as e:
-            print("  commons 실패", e); continue
+            print("  commons 실패", e); L["err"] = "commons: " + str(e)[:120]; continue
         cands = sorted(pages.values(), key=lambda p: p.get("index", 99))
         for p in cands:
             ii = (p.get("imageinfo") or [{}])[0]
@@ -284,7 +285,7 @@ def fill_lunch(L):
             except Exception as e:
                 print("  사진 받기 실패", e); continue
             artist = strip_tags((meta.get("Artist") or {}).get("value", ""))[:60]
-            L["img"] = rel; L["imgFor"] = L["food"]
+            L["img"] = rel; L["imgFor"] = L["food"]; L.pop("err", None); L.pop("tries", None)
             L["credit"] = " · ".join(x for x in (artist, lic, "Wikimedia Commons") if x)
             L["creditUrl"] = ii.get("descriptionurl") or ""
             used.append({"date": L["date"], "title": p.get("title"), "food": L["food"], "credit": L["credit"], "url": L["creditUrl"]})
@@ -292,7 +293,9 @@ def fill_lunch(L):
             print("lunch:", L["food"], "→", p.get("title"))
             return True
     print("lunch: 알맞은 사진 없음", L.get("food"))
-    return False
+    L.setdefault("err", "no matching photo")
+    L["tries"] = int(L.get("tries") or 0) + 1
+    return True
 
 
 def main():
