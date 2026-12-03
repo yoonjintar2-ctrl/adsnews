@@ -90,14 +90,29 @@ def youtube_media(vid, base):
     if have("yt-dlp", "ffmpeg", "ffprobe"):
         tmp = tempfile.mkdtemp()
         try:
-            subprocess.run(["yt-dlp", "-q", "--no-warnings", "--no-playlist", "-f", "bv*[height<=480][ext=mp4]/bv*[height<=480]/b[height<=480]/b",
-                            "--download-sections", "*0-150", "-o", os.path.join(tmp, "v.%(ext)s"), url],
-                           check=True, timeout=200, capture_output=True)
+            last = None
+            for client in ("default", "tv,web_safari", "ios", "mweb", "web_embedded"):
+                cmd = ["yt-dlp", "-q", "--no-warnings", "--no-playlist", "-f", "bv*[height<=480][ext=mp4]/bv*[height<=480]/b[height<=480]/b",
+                       "--download-sections", "*0-150", "-o", os.path.join(tmp, "v.%(ext)s"), url]
+                if client != "default":
+                    cmd[1:1] = ["--extractor-args", "youtube:player_client=" + client]
+                r = subprocess.run(cmd, timeout=200, capture_output=True, text=True)
+                if r.returncode == 0 and any(f.startswith("v.") for f in os.listdir(tmp)):
+                    break
+                last = (r.stderr or "")[-200:]
+            else:
+                raise RuntimeError("yt-dlp: " + (last or "?"))
             src = next(os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith("v."))
             clip_from_video(src, out_mp4, out_jpg)
-            return out_jpg, out_mp4
+            if os.path.getsize(out_mp4) > 5000:
+                return out_jpg, out_mp4
+            raise RuntimeError("empty clip")
         except Exception as e:
-            print("  yt-dlp 실패 → 썸네일로", str(e)[:120])
+            print("  yt-dlp 실패 → 썸네일로", str(e)[:200])
+            youtube_media.err = str(e)[:200]
+            for f in (out_mp4,):
+                if os.path.exists(f) and os.path.getsize(f) < 5000:
+                    os.remove(f)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     frames = []
@@ -109,7 +124,13 @@ def youtube_media(vid, base):
     if not frames:
         raise ValueError("no thumbnails")
     save_jpg(frames[0], out_jpg)
-    shots = [f for f in frames[1:4] if len(f) > 3000]
+    def big(f):
+        try:
+            from PIL import Image
+            return Image.open(io.BytesIO(f)).width >= 320
+        except Exception:
+            return False
+    shots = [f for f in frames[1:4] if big(f)]
     if len(shots) >= 2 and have("ffmpeg"):
         tmp = tempfile.mkdtemp()
         try:
@@ -126,11 +147,14 @@ def youtube_media(vid, base):
                 prev, off = f"x{i}", off + 1.6 - 0.4
             ff(*ins, "-filter_complex", (last + chain).rstrip(";"), "-map", f"[{prev}]", "-an", "-c:v", "libx264", "-crf", "30",
                "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out_mp4)
-            return out_jpg, out_mp4
+            if os.path.getsize(out_mp4) > 5000:
+                return out_jpg, out_mp4
         except Exception as e:
             print("  슬라이드 영상 실패", str(e)[:120])
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+    if os.path.exists(out_mp4) and os.path.getsize(out_mp4) < 5000:
+        os.remove(out_mp4)
     return out_jpg, None
 
 
@@ -188,7 +212,7 @@ def fill_real(R):
     print("real:", R["from"])
     try:
         if os.path.exists(base + ".jpg"):
-            jpg, mp4 = base + ".jpg", (base + ".mp4" if os.path.exists(base + ".mp4") else None)
+            jpg, mp4 = base + ".jpg", (base + ".mp4" if os.path.exists(base + ".mp4") and os.path.getsize(base + ".mp4") > 5000 else None)
         else:
             src = R["from"]
             if src.startswith("ytsearch:"):
@@ -206,8 +230,12 @@ def fill_real(R):
     R["img"] = rel(jpg)
     if mp4:
         R["video"] = rel(mp4)
+        R.pop("err", None)
     else:
         R.pop("video", None)
+        if getattr(youtube_media, "err", ""):
+            R["err"] = youtube_media.err
+    youtube_media.err = ""
     if R.get("link") and "youtube.com" in R["link"] and getattr(yt_search, "last", ""):
         R["credit"] = "YouTube · " + yt_search.last
     R.setdefault("credit", domain_credit(R.get("link") or R["from"]))
