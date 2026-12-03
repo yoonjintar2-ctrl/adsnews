@@ -2154,7 +2154,7 @@ function boot(D){ try{renderLunch(D)}catch(e){} setTimeout(function(){try{window
     // 지난 호에서 끝내 실리지 않은 분석은 '준비 중' 대신 칸을 뺀다
     var jpRvSec=(jpRvOk||!window.__ED)?'<section class="rvb jp"><b class="cm-rv-h">'+JPN+'의 분석</b>'+(jpRvOk?'<p>'+esc(JP.campaign.review)+'</p>':'<p class="jp-pend-t">'+JPN+'의 분석은 준비 중이에요.</p>')+'<span class="rvby">'+JP_AV+'<b>'+JPN+'</b></span></section>':'';
     var mainHtml='<article class="cm">'+
-      '<a class="cm-img" href="'+esc(main.url)+'" target="_blank" rel="noopener" style="--c:'+esc(main.color||'#333')+'">'+((main.real&&main.real.img)||main.photo?'<img src="'+esc((main.real&&main.real.img)||main.photo)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'<span>'+esc(main.brand)+'</span>'+(main.real&&main.real.img&&main.real.credit?'<em class="cm-cr">출처 '+esc(main.real.credit)+'</em>':'')+'</a>'+
+      '<a class="cm-img" href="'+esc(main.url)+'" target="_blank" rel="noopener" style="--c:'+esc(main.color||'#333')+'">'+((main.real&&main.real.img)||main.photo?'<img src="'+esc((main.real&&main.real.img)||main.photo)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+(main.real&&main.real.img?'':'<span>'+esc(main.brand)+'</span>')+(main.real&&main.real.img&&main.real.credit?'<em class="cm-cr">출처 '+esc(main.real.credit)+'</em>':'')+'</a>'+
       '<div class="cm-t"><span class="cm-k"><b>'+esc(main.brand)+'</b><i>'+esc(main.date)+'</i>'+(medArr(main).length?'<i>'+esc(medArr(main).join(' · '))+'</i>':'')+'</span>'+
       '<h3>'+link(main.url,esc(main.title))+'</h3>'+(main.metric?'<span class="cm-m">'+esc(main.metric)+'</span>':'')+
       '<p class="cm-s">'+esc(main.story||'')+'</p>'+yt(main)+
