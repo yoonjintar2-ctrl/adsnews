@@ -116,22 +116,25 @@ def youtube_media(vid, base):
                     os.remove(f)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
-    frames = []
-    for name in ("maxresdefault", "hq1", "hq2", "hq3", "hqdefault"):
+    from PIL import Image
+    def fetch(name):
         try:
-            frames.append(get(f"https://i.ytimg.com/vi/{vid}/{name}.jpg", binary=True))
+            b = get(f"https://i.ytimg.com/vi/{vid}/{name}.jpg", binary=True)
+            return b if Image.open(io.BytesIO(b)).width >= 320 else None
         except Exception:
-            pass
-    if not frames:
+            return None
+    cover = fetch("maxresdefault") or fetch("hq720") or fetch("sddefault") or fetch("hqdefault")
+    if not cover:
         raise ValueError("no thumbnails")
-    save_jpg(frames[0], out_jpg)
-    def big(f):
-        try:
-            from PIL import Image
-            return Image.open(io.BytesIO(f)).width >= 320
-        except Exception:
-            return False
-    shots = [f for f in frames[1:4] if big(f)]
+    save_jpg(cover, out_jpg)
+    # 유튜브가 영상 25·50·75% 지점에서 뽑아 두는 장면 컷(중요 장면)
+    shots = []
+    for k in (1, 2, 3):
+        f = fetch(f"maxres{k}") or fetch(f"sd{k}") or fetch(f"hq{k}")
+        if f:
+            shots.append(f)
+    frames = [cover] + shots
+    print("  장면 컷", len(shots), "장")
     if len(shots) >= 2 and have("ffmpeg"):
         tmp = tempfile.mkdtemp()
         try:
@@ -139,9 +142,9 @@ def youtube_media(vid, base):
             for i, f in enumerate([frames[0]] + shots):
                 p = os.path.join(tmp, f"{i}.jpg"); save_jpg(f, p, 960); ins += ["-loop", "1", "-t", "1.6", "-i", p]
             n = len(ins) // 6
-            chain, last = "", "[0:v]scale=720:-2,setsar=1,fps=24[v0];"
+            chain, last = "", "[0:v]scale=720:406:force_original_aspect_ratio=increase,crop=720:406,setsar=1,fps=24[v0];"
             for i in range(1, n):
-                last += f"[{i}:v]scale=720:-2,setsar=1,fps=24[v{i}];"
+                last += f"[{i}:v]scale=720:406:force_original_aspect_ratio=increase,crop=720:406,setsar=1,fps=24[v{i}];"
             prev, off = "v0", 1.6 - 0.4
             for i in range(1, n):
                 chain += f"[{prev}][v{i}]xfade=transition=fade:duration=0.4:offset={off:.2f}[x{i}];"
@@ -151,7 +154,7 @@ def youtube_media(vid, base):
             if os.path.getsize(out_mp4) > 5000:
                 return out_jpg, out_mp4
         except Exception as e:
-            print("  슬라이드 영상 실패", str(e)[:120])
+            print("  슬라이드 영상 실패", str(e)[:120]); youtube_media.err = "slides: " + str(e)[:150]
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     if os.path.exists(out_mp4) and os.path.getsize(out_mp4) < 5000:
