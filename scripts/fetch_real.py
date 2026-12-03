@@ -212,7 +212,9 @@ def fill_real(R):
     base = os.path.join(REAL_DIR, hashlib.sha1(R["from"].encode()).hexdigest()[:12])
     print("real:", R["from"])
     try:
-        if os.path.exists(base + ".jpg"):
+        cached_video = os.path.exists(base + ".mp4") and os.path.getsize(base + ".mp4") > 5000
+        src0 = R.get("link") or R["from"]
+        if os.path.exists(base + ".jpg") and (cached_video or not yt_id(src0) or R.get("err")):
             jpg, mp4 = base + ".jpg", (base + ".mp4" if os.path.exists(base + ".mp4") and os.path.getsize(base + ".mp4") > 5000 else None)
         else:
             src = R["from"]
