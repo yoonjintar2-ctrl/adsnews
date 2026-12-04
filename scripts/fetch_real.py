@@ -65,7 +65,7 @@ def clip_from_video(src, out_mp4, out_jpg):
                                capture_output=True, text=True, timeout=60).stdout.strip() or 0)
     if dur <= 0:
         raise ValueError("no duration")
-    seg = 1.8
+    seg = 3.0
     if dur < 8:
         starts = [0]; seg = min(dur, 6)
     else:
@@ -140,15 +140,15 @@ def youtube_media(vid, base):
         try:
             ins = []
             for i, f in enumerate([frames[0]] + shots):
-                p = os.path.join(tmp, f"{i}.jpg"); save_jpg(f, p, 960); ins += ["-loop", "1", "-t", "1.6", "-i", p]
+                p = os.path.join(tmp, f"{i}.jpg"); save_jpg(f, p, 960); ins += ["-loop", "1", "-t", "3.2", "-i", p]
             n = len(ins) // 6
             chain, last = "", "[0:v]scale=720:406:force_original_aspect_ratio=increase,crop=720:406,setsar=1,fps=24[v0];"
             for i in range(1, n):
                 last += f"[{i}:v]scale=720:406:force_original_aspect_ratio=increase,crop=720:406,setsar=1,fps=24[v{i}];"
-            prev, off = "v0", 1.6 - 0.4
+            prev, off = "v0", 3.2 - 0.8
             for i in range(1, n):
-                chain += f"[{prev}][v{i}]xfade=transition=fade:duration=0.4:offset={off:.2f}[x{i}];"
-                prev, off = f"x{i}", off + 1.6 - 0.4
+                chain += f"[{prev}][v{i}]xfade=transition=fade:duration=0.8:offset={off:.2f}[x{i}];"
+                prev, off = f"x{i}", off + 3.2 - 0.8
             ff(*ins, "-filter_complex", (last + chain).rstrip(";"), "-map", f"[{prev}]", "-an", "-c:v", "libx264", "-crf", "30",
                "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out_mp4)
             if os.path.getsize(out_mp4) > 5000:
