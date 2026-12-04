@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="김이 오르는 오래된 라면 가게 주방, 냄비와 선반 사이 숨은그림찾기 펜화"><defs>
+<pattern id="h1" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1a1a1a" stroke-width="1.1"/></pattern>
+<pattern id="h2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1a1a1a" stroke-width="1.1"/></pattern>
+<pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7M0 0H7" stroke="#1a1a1a" stroke-width="1"/></pattern>
+<pattern id="hh" width="9" height="5" patternUnits="userSpaceOnUse"><line x1="0" y1="2.5" x2="9" y2="2.5" stroke="#1a1a1a" stroke-width="0.9"/></pattern>
+<pattern id="dt" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#1a1a1a"/></pattern>
+<pattern id="dl" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.8" fill="#1a1a1a"/></pattern>
+<pattern id="hv" width="5" height="9" patternUnits="userSpaceOnUse"><line x1="2.5" y1="0" x2="2.5" y2="9" stroke="#1a1a1a" stroke-width="0.9"/></pattern></defs>
+<rect width="1200" height="800" fill="#f4f4f2"/>
+<!-- 벽 타일 -->
+<rect width="1200" height="520" fill="url(#hh)" opacity=".25"/>
+<g stroke="#1a1a1a" stroke-width="1" opacity=".5"><path d="M0 130 H1200 M0 260 H1200 M0 390 H1200"/><path d="M150 0 V520 M300 0 V520 M450 0 V520 M600 0 V520 M750 0 V520 M900 0 V520 M1050 0 V520"/></g>
+<!-- 선반 -->
+<g stroke="#1a1a1a" stroke-width="3">
+<rect x="60" y="150" width="420" height="14" fill="#1a1a1a"/>
+<path d="M90 164 L110 200 M450 164 L430 200"/>
+<rect x="80" y="70" width="70" height="80" fill="url(#h1)"/><rect x="160" y="90" width="55" height="60" fill="#f4f4f2"/><path d="M160 105 H215"/>
+<rect x="225" y="60" width="60" height="90" fill="url(#dt)"/><rect x="295" y="95" width="80" height="55" fill="#f4f4f2"/><path d="M300 110 H370 M300 125 H370"/>
+<rect x="385" y="80" width="70" height="70" rx="8" fill="url(#h2)"/>
+<rect x="720" y="150" width="420" height="14" fill="#1a1a1a"/>
+<path d="M750 164 L770 200 M1110 164 L1090 200"/>
+<path d="M740 150 V90 Q775 70 810 90 V150Z" fill="#f4f4f2"/><path d="M830 150 V100 H900 V150Z" fill="url(#hx)"/>
+<ellipse cx="960" cy="125" rx="40" ry="25" fill="#f4f4f2"/><path d="M920 125 Q960 160 1000 125"/>
+<rect x="1020" y="80" width="90" height="70" fill="#f4f4f2"/><path d="M1020 100 H1110 M1065 80 V150"/>
+</g>
+<!-- 걸린 국자·뒤집개 -->
+<g stroke="#1a1a1a" stroke-width="3" fill="#f4f4f2">
+<path d="M540 40 H700" stroke-width="5"/>
+<path d="M565 40 V150"/><ellipse cx="565" cy="165" rx="20" ry="14"/>
+<path d="M615 40 V140"/><rect x="600" y="140" width="30" height="40"/>
+<path d="M665 40 V150"/><path d="M650 150 H680 L675 190 H655Z"/>
+</g>
+<!-- 조리대 -->
+<path d="M0 520 H1200 V800 H0Z" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="3"/>
+<rect x="0" y="520" width="1200" height="30" fill="#1a1a1a"/>
+<rect x="0" y="550" width="1200" height="250" fill="url(#h1)" opacity=".5"/>
+<g stroke="#1a1a1a" stroke-width="3" fill="#f4f4f2"><rect x="80" y="600" width="300" height="170"/><rect x="420" y="600" width="360" height="170"/><rect x="820" y="600" width="300" height="170"/>
+<circle cx="230" cy="685" r="10"/><circle cx="600" cy="685" r="10"/><circle cx="970" cy="685" r="10"/></g>
+<!-- 냄비 셋 + 김 -->
+<g stroke="#1a1a1a" stroke-width="3">
+<path d="M150 520 V400 H370 V520Z" fill="url(#hx)"/><rect x="135" y="388" width="250" height="18" fill="#1a1a1a"/><path d="M135 430 H110 M385 430 H410" stroke-width="8"/>
+<path d="M480 520 V430 H700 V520Z" fill="#f4f4f2"/><rect x="470" y="420" width="240" height="16" fill="#1a1a1a"/><path d="M700 450 H800" stroke-width="10"/>
+<path d="M500 450 Q520 470 545 455 Q570 440 600 470 Q630 490 660 455" fill="none" stroke-width="3"/>
+<path d="M500 480 Q540 500 580 480 Q620 465 680 490" fill="none" stroke-width="3"/>
+<path d="M850 520 V380 Q850 360 870 360 H1050 Q1070 360 1070 380 V520Z" fill="url(#dt)"/><rect x="840" y="345" width="240" height="20" rx="8" fill="#1a1a1a"/><path d="M940 345 Q960 320 980 345" fill="#f4f4f2"/>
+<path d="M200 380 Q180 330 220 300 Q260 270 230 220" fill="none"/><path d="M290 380 Q320 330 280 290 Q250 250 290 210" fill="none"/>
+<path d="M560 410 Q540 360 580 330 Q620 300 590 250" fill="none"/><path d="M640 410 Q670 360 630 320" fill="none"/>
+</g>
+<!-- 그릇들 -->
+<g stroke="#1a1a1a" stroke-width="3">
+<path d="M180 540 Q200 590 250 590 Q300 590 320 540Z" fill="#f4f4f2" transform="translate(0 -20)"/>
+</g>
+<g stroke="#1a1a1a" stroke-width="3"><path d="M1000 610 H1110 V770 Q1080 750 1055 770 Q1030 750 1000 770Z" fill="url(#dl)"/><path d="M1000 610 H1110 V770 Q1080 750 1055 770 Q1030 750 1000 770Z" fill="url(#h2)" opacity=".6"/>
+<path d="M495 610 H590 V720 Q565 700 540 720 Q515 700 495 720Z" fill="url(#h2)" opacity=".7"/>
+<path d="M70 200 Q60 240 75 300 L150 300 Q160 240 145 200Z" fill="url(#hx)" opacity=".55"/><path d="M70 200 H145" stroke-width="4"/>
+<path d="M200 470 Q230 455 300 470" fill="none"/><circle cx="1015" cy="455" r="6" fill="#f4f4f2"/><circle cx="1090" cy="500" r="5" fill="#f4f4f2"/><path d="M700 270 L740 250 M690 330 L710 345" stroke-width="2"/></g>
+<!-- 숨은 물건 -->
+<g data-name="열쇠"><g transform="translate(1060 470) rotate(-30)"><circle cx="0" cy="0" r="11" fill="none" stroke="#1a1a1a" stroke-width="2.5"/><path d="M11 0 H45 M35 0 V10 M42 0 V8" stroke="#1a1a1a" stroke-width="2.5"/></g></g>
+<g data-name="물고기"><g transform="translate(330 120)"><path d="M-22 0 Q0 -16 20 0 Q0 16 -22 0Z M20 0 L32 -10 V10Z" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="2.5"/><circle cx="-10" cy="-2" r="2" fill="#1a1a1a"/></g></g>
+<g data-name="연필"><g transform="translate(720 300) rotate(60)"><rect x="-30" y="-5" width="50" height="10" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="2.5"/><path d="M20 -5 L34 0 L20 5Z" fill="#1a1a1a"/></g></g>
+<g data-name="별"><g transform="translate(960 450)"><path d="M0 -18 L5 -6 L18 -6 L8 2 L12 15 L0 7 L-12 15 L-8 2 L-18 -6 L-5 -6Z" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="2.5"/></g></g>
+<g data-name="종"><g transform="translate(540 650)"><path d="M-16 14 Q-16 -14 0 -16 Q16 -14 16 14Z" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="2.5"/><circle cx="0" cy="18" r="4" fill="#1a1a1a"/></g></g>
+<g data-name="안경"><g transform="translate(250 500)"><circle cx="-12" cy="0" r="9" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="2.5"/><circle cx="12" cy="0" r="9" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="2.5"/><path d="M-3 0 H3" stroke="#1a1a1a" stroke-width="2.5"/></g></g>
+<g data-name="양말"><g transform="translate(1050 700) rotate(10)"><path d="M-8 -22 H8 V6 L22 10 Q26 20 14 22 H-8Z" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="2.5"/></g></g>
+<g data-name="우산"><g transform="translate(110 260)"><path d="M-24 0 Q0 -26 24 0Z" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="2.5"/><path d="M0 0 V22 Q0 28 -6 26" fill="none" stroke="#1a1a1a" stroke-width="2.5"/></g></g>
+</svg>
