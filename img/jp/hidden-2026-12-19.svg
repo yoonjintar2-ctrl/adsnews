@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="숨은그림: 산타가 소파에 누워 쉬는 거실에 물건 8개가 숨어 있다"><defs>
+<pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f4f4f2"/><path d="M0 0V10" stroke="#1a1a1a" stroke-width="2"/></pattern>
+<pattern id="h2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><rect width="8" height="8" fill="#f4f4f2"/><path d="M0 0V8" stroke="#1a1a1a" stroke-width="3"/></pattern>
+<pattern id="d" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f4f4f2"/><circle cx="3" cy="3" r="1.4" fill="#1a1a1a"/><circle cx="8" cy="8" r="1.4" fill="#1a1a1a"/></pattern>
+<pattern id="wp" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#f4f4f2"/><path d="M15 6 l3 6 l-3 6 l-3 -6z" fill="none" stroke="#1a1a1a" stroke-width="1"/></pattern>
+</defs>
+<rect width="600" height="420" fill="#f4f4f2"/>
+<g stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<!-- wall & floor -->
+<rect x="0" y="0" width="600" height="300" fill="url(#wp)" stroke-width="0"/>
+<line x1="0" y1="300" x2="600" y2="300"/>
+<g stroke-width="1.5"><line x1="0" y1="330" x2="600" y2="330"/><line x1="0" y1="370" x2="600" y2="370"/><line x1="80" y1="300" x2="70" y2="330"/><line x1="260" y1="330" x2="250" y2="370"/><line x1="470" y1="300" x2="480" y2="330"/><line x1="380" y1="370" x2="385" y2="420"/></g>
+<!-- window -->
+<rect x="250" y="30" width="130" height="120" fill="#f4f4f2" stroke-width="4"/><line x1="315" y1="30" x2="315" y2="150"/><line x1="250" y1="90" x2="380" y2="90"/>
+<g fill="#1a1a1a" stroke="none"><circle cx="270" cy="55" r="2.5"/><circle cx="300" cy="70" r="2"/><circle cx="335" cy="50" r="2.5"/><circle cx="360" cy="75" r="2"/><circle cx="280" cy="115" r="2.5"/><circle cx="340" cy="125" r="2"/><circle cx="365" cy="110" r="2.5"/></g>
+<!-- fireplace -->
+<rect x="30" y="160" width="160" height="140" fill="url(#h)"/>
+<rect x="20" y="150" width="180" height="16" fill="#f4f4f2"/>
+<path d="M60 300 L60 210 Q110 180 160 210 L160 300 Z" fill="#1a1a1a"/>
+<path d="M85 290 Q90 250 105 240 Q102 262 115 268 Q120 248 130 240 Q140 265 135 290Z" fill="#f4f4f2"/>
+<rect x="70" y="288" width="80" height="10" fill="#f4f4f2"/>
+<!-- stockings on mantel -->
+<path d="M50 166 L50 196 Q50 206 40 206 L36 206 Q30 198 40 194 L44 194 L44 166" fill="#f4f4f2" stroke-width="2.5"/>
+<path d="M170 166 L170 196 Q170 206 180 206 L184 206 Q190 198 180 194 L176 194 L176 166" fill="#f4f4f2" stroke-width="2.5"/>
+<!-- clock on mantel -->
+<circle cx="110" cy="132" r="16" fill="#f4f4f2"/><path d="M110 122 L110 132 L118 136" fill="none" stroke-width="2"/>
+<!-- tree -->
+<path d="M520 60 L470 150 L490 150 L450 220 L475 220 L430 290 L610 290 L565 220 L590 220 L550 150 L570 150 Z" fill="url(#h2)"/>
+<rect x="508" y="290" width="24" height="12" fill="#1a1a1a"/>
+<path d="M520 44 l4 9 l10 1 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 -1z" fill="#f4f4f2"/>
+<g fill="#f4f4f2"><circle cx="500" cy="140" r="7"/><circle cx="540" cy="185" r="7"/><circle cx="480" cy="250" r="7"/><circle cx="560" cy="265" r="7"/></g>
+<!-- gifts -->
+<rect x="472" y="300" width="56" height="40" fill="url(#d)"/><line x1="500" y1="300" x2="500" y2="340"/><path d="M500 300 q-14 -16 -4 -16 q4 0 4 16 q0 -16 4 -16 q10 0 -4 16" fill="#f4f4f2"/>
+<rect x="540" y="310" width="44" height="30" fill="#f4f4f2"/><line x1="540" y1="325" x2="584" y2="325"/>
+<!-- sofa -->
+<path d="M200 230 Q200 200 230 200 L420 200 Q450 200 450 230 L450 330 L200 330 Z" fill="url(#h)"/>
+<rect x="185" y="250" width="36" height="80" rx="14" fill="#f4f4f2"/><rect x="430" y="250" width="36" height="80" rx="14" fill="#f4f4f2"/>
+<rect x="215" y="280" width="225" height="40" fill="#f4f4f2"/><line x1="327" y1="280" x2="327" y2="320"/>
+<line x1="210" y1="330" x2="210" y2="345"/><line x1="440" y1="330" x2="440" y2="345"/>
+<!-- santa lying: head on left armrest, belly up, boots on right armrest -->
+<path d="M230 282 Q232 240 290 238 Q340 236 360 262 Q370 280 360 286 Z" fill="#1a1a1a"/>
+<path d="M240 260 Q300 254 352 268" fill="none" stroke="#f4f4f2" stroke-width="7"/>
+<rect x="290" y="252" width="16" height="14" fill="none" stroke="#f4f4f2" stroke-width="3"/>
+<path d="M356 270 L420 256 L424 270 L360 286Z" fill="#1a1a1a"/>
+<path d="M418 246 L444 244 L448 266 L420 270Z" fill="#1a1a1a"/>
+<circle cx="212" cy="252" r="22" fill="#f4f4f2"/>
+<path d="M200 262 Q206 288 222 284 Q236 280 232 262 Q224 270 212 268 Q204 268 200 262Z" fill="#f4f4f2"/>
+<path d="M194 244 Q200 220 222 226 L240 218 L246 228 Q236 236 230 244 Z" fill="#1a1a1a"/><circle cx="249" cy="223" r="6" fill="#f4f4f2"/>
+<path d="M192 246 L232 240" stroke-width="5"/>
+<path d="M206 254 q4 -3 8 0 M218 254 q4 -3 8 0" fill="none" stroke-width="2"/>
+<path d="M260 256 Q250 230 236 226" fill="none" stroke-width="12"/><path d="M260 256 Q250 230 236 226" fill="none" stroke="#1a1a1a" stroke-width="12"/>
+<circle cx="234" cy="226" r="7" fill="#f4f4f2"/>
+<!-- zzz -->
+<path d="M268 188 h12 l-12 12 h12 M284 170 h9 l-9 9 h9" fill="none" stroke-width="2.5"/>
+<!-- coffee table + mug + plate -->
+<rect x="240" y="350" width="160" height="12" fill="#f4f4f2"/><line x1="255" y1="362" x2="255" y2="400"/><line x1="385" y1="362" x2="385" y2="400"/>
+<ellipse cx="350" cy="344" rx="28" ry="6" fill="#f4f4f2"/><circle cx="342" cy="338" r="5" fill="url(#d)"/><circle cx="356" cy="339" r="5" fill="url(#d)"/>
+<!-- rug -->
+<ellipse cx="320" cy="400" rx="180" ry="18" fill="url(#d)" stroke-width="2"/>
+<!-- lamp -->
+<line x1="150" y1="420" x2="150" y2="330" stroke-width="0"/>
+</g>
+<!-- HIDDEN OBJECTS (thin outline, blended) -->
+<g stroke="#1a1a1a" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<g id="hidden-1" data-name="물고기"><path d="M520 205 q12 -10 24 0 q-12 10 -24 0z M544 205 l8 -6 l0 12z"/><circle cx="527" cy="203" r="1.2" fill="#1a1a1a"/></g>
+<g id="hidden-2" data-name="초승달"><path d="M355 108 a12 12 0 1 0 12 16 a9 9 0 1 1 -12 -16z"/></g>
+<g id="hidden-3" data-name="연필"><path d="M74 279 l48 -8 l8 4 l-7 5 l-48 8z M122 271 l1 9"/></g>
+<g id="hidden-4" data-name="바나나"><path d="M380 296 q20 14 40 0 q-20 6 -40 0z"/></g>
+<g id="hidden-5" data-name="하트"><path d="M430 393 q-5 -7 -10 -2 q-5 6 10 15 q15 -9 10 -15 q-5 -5 -10 2z"/></g>
+<g id="hidden-6" data-name="종"><path d="M560 326 q0 -16 10 -16 q10 0 10 16 l3 4 l-26 0z M567 333 q3 3 6 0" stroke-width="1.8"/></g>
+<g id="hidden-7" data-name="나뭇잎"><path d="M23 110 q14 -22 32 -10 q-12 22 -32 10z M23 110 l26 -8"/></g>
+<g id="hidden-8" data-name="컵"><path d="M478 316 l14 0 l-2 16 l-10 0z M492 320 q6 0 5 6 q-1 4 -6 4"/></g>
+</g>
+</svg>
