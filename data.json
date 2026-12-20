@@ -1,7 +1,7 @@
 {
- "updatedAt": "2026-12-20T17:05:00+09:00",
- "updatedLabel": "12월 20일(일) 17:05",
- "nextUpdate": "2026-12-20T18:05:00+09:00",
+ "updatedAt": "2026-12-20T18:05:00+09:00",
+ "updatedLabel": "12월 20일(일) 18:05",
+ "nextUpdate": "2026-12-20T19:05:00+09:00",
  "live": [
   {
    "date": "12.20",
@@ -238,6 +238,18 @@
   },
   {
    "date": "12.19",
+   "at": "18:05",
+   "hot": 1,
+   "title": "\"메리 크리스마스\"…연말 감성 자극하는 리빙업계",
+   "url": "https://m.news.nate.com/view/20261219n07886",
+   "tags": [
+    "디지털",
+    "생활·리빙"
+   ],
+   "summary": "까사미아의 AI 홀리데이 영상 등 리빙 브랜드들이 크리스마스 분위기를 앞세운 연말 캠페인으로 소비자 감성을 공략하고 있다는 기사다."
+  },
+  {
+   "date": "12.19",
    "at": "17:05",
    "hot": 2,
    "title": "캐릭터 굿즈·겨울 아우터로 성탄 수요 잡는 유통가 주말",
@@ -248,19 +260,6 @@
    ],
    "summary": "성탄절을 앞둔 주말, 유통가가 캐릭터 굿즈와 겨울 아우터를 앞세운 기획전·팝업으로 선물 수요 공략에 나섰다. 캐릭터 IP가 연말 시즌의 공통 언어가 된 모습이다.",
    "photo": "img/jp/thumb-2026-12-20-1.jpg"
-  },
-  {
-   "date": "12.19",
-   "at": "17:05",
-   "hot": 1,
-   "title": "방어회·한우 반값…대형마트 크리스마스 장보기 대전",
-   "url": "https://www.segye.com/newsView/20261219502288",
-   "tags": [
-    "유통·커머스",
-    "식음료"
-   ],
-   "summary": "대형마트들이 크리스마스 홈파티 수요를 겨냥해 방어회, 한우 등심 등 제철·파티 식재료를 할인 전면에 내세웠다. 가격 숫자를 그대로 헤드라인으로 쓰는 연말 장보기 메시지 경쟁이다.",
-   "photo": "https://www.segye.com/content/image/2026/12/19/20261219502289.png"
   }
  ],
  "brief": {
@@ -514,6 +513,31 @@
   },
   {
    "tags": [
+    "디지털",
+    "생활·리빙"
+   ],
+   "brand": "까사미아",
+   "title": "산타에게 휴식을 선물하는 AI 홀리데이 영상 'REST HERE, SANTA'",
+   "date": "12.18",
+   "url": "https://www.shinsegaegroupnewsroom.com/casamia-unveils-rest-here-santa-holiday-film/",
+   "metric": "산타도 쉬어 가는 집",
+   "story": "신세계까사의 까사미아가 AI로 제작한 홀리데이 캠페인 영상 'REST HERE, SANTA'를 공개했다. 선물을 나르느라 지친 산타에게 까사미아 집이 따뜻한 휴식을 선물한다는 설정이다.",
+   "media": [
+    "디지털",
+    "영상"
+   ],
+   "color": "#2e7d32",
+   "real": {
+    "from": "ytsearch:까사미아 REST HERE SANTA",
+    "must": [
+     "SANTA"
+    ],
+    "alt": "https://www.news1.kr/industry/sb-founded/6392063",
+    "caption": "까사미아 'REST HERE, SANTA'"
+   }
+  },
+  {
+   "tags": [
     "OOH",
     "식음료"
    ],
@@ -618,36 +642,6 @@
     "done": "ytsearch:콜대원 감기의 소리를 찾아서 주전자"
    },
    "photo": "https://cdn.medipana.com/news/photo/202612/424270_332751_4745.png"
-  },
-  {
-   "tags": [
-    "디지털",
-    "금융·보험"
-   ],
-   "brand": "신협",
-   "title": "어부바가 히어로로 변신한 신협보험 새 광고",
-   "date": "12.16",
-   "url": "https://www.ajunews.com/view/20261216075930785",
-   "metric": "캐릭터가 히어로로",
-   "story": "신협이 대표 캐릭터 어부바를 앞세운 신협보험 신규 광고를 공개했다. 어부바가 히어로 '어부바즈'로 변신해 보험을 알린다.",
-   "media": [
-    "디지털",
-    "영상"
-   ],
-   "color": "#c2185b",
-   "real": {
-    "from": "ytsearch:신협 어부바 신협보험 광고 어부바즈",
-    "must": [
-     "신협"
-    ],
-    "alt": "http://www.hansbiz.co.kr/news/articleView.html?idxno=894642",
-    "link": "https://www.youtube.com/watch?v=IDmTVMYE62w",
-    "img": "img/real/b7fbab829b1c.jpg",
-    "video": "img/real/b7fbab829b1c.mp4",
-    "credit": "YouTube · 신협중앙회",
-    "done": "ytsearch:신협 어부바 신협보험 광고 어부바즈"
-   },
-   "photo": "https://image.ajunews.com/content/image/2026/12/16/20261216080413205359.jpg"
   }
  ],
  "platforms": [
