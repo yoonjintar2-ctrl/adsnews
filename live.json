@@ -1,11 +1,11 @@
 {
- "updatedAt": "2026-12-27T02:19+09:00",
- "updatedLabel": "12월 27일 02:19",
+ "updatedAt": "2026-12-27T02:24+09:00",
+ "updatedLabel": "12월 27일 02:24",
  "sources": {
   "x": {
    "label": "X",
    "url": "https://getdaytrends.com/korea/",
-   "at": "2026-12-27T02:13+09:00",
+   "at": "2026-12-27T02:24+09:00",
    "items": [
     "꼬들 1821",
     "프문 대사",
@@ -31,7 +31,7 @@
   },
   "google": {
    "label": "구글",
-   "at": "2026-12-27T02:19+09:00",
+   "at": "2026-12-27T02:24+09:00",
    "url": "https://trends.google.co.kr/trending?geo=KR&hours=4",
    "items": [
     "기사",
@@ -48,7 +48,7 @@
   },
   "signal": {
    "label": "시그널",
-   "at": "2026-12-27T02:19+09:00",
+   "at": "2026-12-27T02:24+09:00",
    "url": "https://www.signal.bz/",
    "items": [
     "동국대 탄핵 규탄",
@@ -65,14 +65,14 @@
   },
   "nate": {
    "label": "네이트",
-   "at": "2026-12-27T02:19+09:00",
+   "at": "2026-12-27T02:24+09:00",
    "url": "https://www.nate.com/",
    "items": [
+    "가비 올해의 DJ상",
     "천천히 강렬하게",
-    "신의 구슬",
     "세계 1위 임종훈-신유빈,",
     "대상 후보 유재석",
-    "로또 1등 15명"
+    "사법독립 수호 토요시민문화제"
    ]
   },
   "zum": {
@@ -1691,7 +1691,7 @@
    "t": "",
    "s": "",
    "u": "",
-   "at": "2026-12-27T00:21+09:00"
+   "at": "2026-12-27T02:24+09:00"
   },
   "반도체 수출 1조 달러": {
    "t": "",
@@ -1951,11 +1951,17 @@
    "u": "",
    "at": "2026-12-27T02:19+09:00"
   },
-  "로또 1등 15명": {
-   "t": "1256회 로또 1등 15명…당첨금 각 20억1천만원(종합)",
-   "s": "연합뉴스",
-   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9qSUdOa0VrLXZzbDJsNnA0YmZGRlFKTXRLM0pleWFZU2J0dGJPQzA2Q0xmY0VJN2dwNHdFMTJxQ0FLbFFEeG5qMVlPZlJCU1dZRE9wM1g5S00zOGfSAWBBVV95cUxNRnNSNkZuZEJ0WjFJaGhJVlBWUjhGZ0UxX0lKYURaeERGNEwtcGJ0ZGpsVGRwVWFNUTVJMWZ0dUdRYS1JX01JWnhia2FJQWozb3NyVDJ0ZVhPWnU2bmN6RHY?oc=5",
-   "at": "2026-12-27T02:19+09:00"
+  "가비 올해의 DJ상": {
+   "t": "",
+   "s": "",
+   "u": "",
+   "at": "2026-12-27T02:24+09:00"
+  },
+  "사법독립 수호 토요시민문화제": {
+   "t": "사법독립 수호 토요시민문화제",
+   "s": "뉴스핌",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBmRzFWME5WYS1JN3VZWXpMbmczV1pGazBkNjFiUktNTnNjb2QzaFNIS3RrSVFKVzd0b0pBX1ZZcjNqbjBUcGpmUHYwTGxJVDRHME9uSGVISXBtS1c5?oc=5",
+   "at": "2026-12-27T02:24+09:00"
   }
  },
  "disc": {
@@ -3259,6 +3265,97 @@
    "IDRbw2NcHNo": {
     "t": "🥕40대·50대도 당근에서 월 300만 원 버는 부업🥕",
     "ch": "당근",
+    "fmt": "영상",
+    "kind": "ad",
+    "since0": false
+   },
+   "MVv51ccw07E": {
+    "t": "\"옷 벗어! 파리 먹어!\"‥군대에서 펼쳐진 '지옥의 룰렛' (2026.12.22/뉴스데스크/MBC)",
+    "ch": "MBCNEWS",
+    "fmt": "영상",
+    "kind": "gen",
+    "since0": false
+   },
+   "yvam-Fn3tBg": {
+    "t": "[뉴스 '꾹'] ''가방 찾았어요'' 순간 펄쩍.. 또 터진 '한국만 가능' 와락 (2026.12.23/MBC뉴스)",
+    "ch": "MBCNEWS",
+    "fmt": "영상",
+    "kind": "gen",
+    "since0": false
+   },
+   "TK8qmNxOpUU": {
+    "t": "\"거짓말하고 도둑질하더니..\" 인간 통제 벗어나 '단체 결혼식' / SBS 8뉴스",
+    "ch": "SBS 뉴스",
+    "fmt": "영상",
+    "kind": "gen",
+    "since0": false
+   },
+   "RYQh8lLLeOE": {
+    "t": "떼인 20만원 받아 드려요, 변호사 잡는 AI 전성시대 [뉴스.zip/MBC뉴스]",
+    "ch": "MBCNEWS",
+    "fmt": "영상",
+    "kind": "gen",
+    "since0": false
+   },
+   "i5QYXW5HOfs": {
+    "t": "[뉴스 '꾹'] 문 쾅쾅 박살 \"지금 장난하나\", \"왔다 아이가\" 부산 경찰 사이다 (2026.12.22/MBC뉴스)",
+    "ch": "MBCNEWS",
+    "fmt": "영상",
+    "kind": "gen",
+    "since0": false
+   },
+   "bFQRrPcjW9s": {
+    "t": "“이거 하이라이트다!”🔥 아르헨티나 초리소&영롱한 소고기 맛본 반응은?! #지구마불세계여행4 10회 #클립",
+    "ch": "ENA 이엔에이",
+    "fmt": "영상",
+    "kind": "gen",
+    "since0": false
+   },
+   "i7jZQoVMGKo": {
+    "t": "Bad Boys' Sata's MV. Afterwards, I went out for drinks with King Kong's Nishino ",
+    "ch": "品川ヒロシCH 및 SATAbuilder's",
+    "fmt": "영상",
+    "kind": "gen",
+    "since0": false
+   },
+   "ralj4o1jnhs": {
+    "t": "1000달러 중고차 찾기 챌린지에 실패해서, 결국 대신 이걸 선물했습니다!",
+    "ch": "Flying Wheels",
+    "fmt": "영상",
+    "kind": "gen",
+    "since0": false
+   },
+   "1pT6-WzeCGs": {
+    "t": "AI한테 핵판별 받아보기",
+    "ch": "아이치",
+    "fmt": "영상",
+    "kind": "gen",
+    "since0": false
+   },
+   "Mu3jCSsMdH4": {
+    "t": "처음 보는데 다 퍼주는 이상한 나라 1위 - 캠핑카 세계여행",
+    "ch": "노마드션 No mad Shaun",
+    "fmt": "영상",
+    "kind": "gen",
+    "since0": false
+   },
+   "0gV6LgqUE38": {
+    "t": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실",
+    "ch": "LG유플러스",
+    "fmt": "영상",
+    "kind": "ad",
+    "since0": false
+   },
+   "T3VqrRxZn2Y": {
+    "t": "Welcome to U+ | 새로운 테크 휴머니스트를 위한 첫인사",
+    "ch": "LG유플러스",
+    "fmt": "영상",
+    "kind": "ad",
+    "since0": false
+   },
+   "t-qRiNudOlc": {
+    "t": "청년 2명 중 1명이 대출 경험자라고?💸｜신인류 반상회 Ep.5 사초생 대출, 제대로 알고 받자!🎅 #박재형 #이자반 #짐미조​",
+    "ch": "한화생명",
     "fmt": "영상",
     "kind": "ad",
     "since0": false
@@ -4806,7 +4903,7 @@
     "since0": true
    }
   },
-  "at": "2026-12-27T01:56+09:00"
+  "at": "2026-12-27T02:24+09:00"
  },
  "adMonth": {
   "zkOBLQUSEr0": {
@@ -7427,7 +7524,7 @@
   "MS4Nsltj5oM": {
    "t": "[Simple. Lab Interview] EP. 06 장기고객을 위한 U+의 화담숲 초대",
    "ch": "LG유플러스",
-   "ud": "2026-12-12"
+   "ud": "2026-12-13"
   },
   "jnN_vWK2yVY": {
    "t": "[U+one] 셀프 결합으로 가족을 추가하고 싶어요 (U+one 앱)",
@@ -8197,7 +8294,7 @@
   "sF2P9fvD5cI": {
    "t": "[EP77] 함께 쓴 기적, 새로운 비행 - 회장님의 초대 (ENG)",
    "ch": "대한항공",
-   "ud": "2026-12-12"
+   "ud": "2026-12-13"
   },
   "gcaastfEWoc": {
    "t": "2026 하나 택스투어의 피날레 – 하나 CEO 포럼 현장 공개",
@@ -10322,7 +10419,7 @@
   "0gV6LgqUE38": {
    "t": "[Simple. Lab Interview] EP. 07 스마트폰 AI부터 보이스피싱 예방까지, 어르신과 함께한 U+ 스마트폰 AI 교실",
    "ch": "LG유플러스",
-   "ud": "2026-12-21"
+   "ud": "2026-12-22"
   },
   "Kp2Zcebetb8": {
    "t": "원데이 아큐브 디파인   TVCF",
@@ -10477,7 +10574,7 @@
   "T3VqrRxZn2Y": {
    "t": "Welcome to U+ | 새로운 테크 휴머니스트를 위한 첫인사",
    "ch": "LG유플러스",
-   "ud": "2026-12-22"
+   "ud": "2026-12-23"
   },
   "atDT_jcZulI": {
    "t": "[U+INsight] 클라우드 뒤에서 일어나는 일들 | 배주혁 기술책임",
@@ -11387,7 +11484,7 @@
   "t-qRiNudOlc": {
    "t": "청년 2명 중 1명이 대출 경험자라고?💸｜신인류 반상회 Ep.5 사초생 대출, 제대로 알고 받자!🎅 #박재형 #이자반 #짐미조​",
    "ch": "한화생명",
-   "ud": "2026-12-25"
+   "ud": "2026-12-26"
   },
   "T9buDZ9h4YQ": {
    "t": "벤츠 glc 전기차 직접 타봤습니다(9천만원대 값어치 할까?)",
@@ -19223,406 +19320,406 @@
   }
  },
  "ogTried": [
-  "https://www.newspim.com/news/view/20261216000734",
-  "https://news.nate.com/view/20261222n15941",
-  "https://www.shinsegaegroupnewsroom.com/casamia-unveils-rest-here-santa-holiday-film/",
-  "https://biz.heraldcorp.com/article/10973803",
-  "https://www.starnewskorea.com/business-life/2026/12/01/2026120110431435858",
-  "https://m.news.nate.com/view/20261208n02112",
-  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7897",
-  "https://www.thebigdata.co.kr/view.php?ud=202612211503074047d0a8833aad_23",
-  "https://m.news.nate.com/view/20261207n18227",
-  "https://m.news.nate.com/view/20261225n06948",
-  "https://www.thebigdata.co.kr/view.php?ud=202612061911006762d0a8833aad_23",
-  "https://www.etoday.co.kr/news/view/2665177",
-  "https://squaremedia.news/a/20261219-q95eyd/",
-  "https://news.nate.com/view/20261224n07766",
-  "https://www.hankyung.com/article/202611119273g",
-  "https://jbjnews.com/news/articleView.html?idxno=333857",
-  "https://m.news.nate.com/view/20261225n04679",
-  "https://m.news.nate.com/view/20261226n04789",
-  "https://www.ddaily.co.kr/page/view/2026122109291201273",
-  "https://www.betanews.net/article/view/beta202612240100",
-  "https://www.madtimes.co.kr/news/articleView.html?idxno=29817",
-  "https://www.thebigdata.co.kr/view.php?ud=202611161108368779df3c2a17b7_23",
-  "https://www.madtimes.co.kr/news/articleView.html?idxno=30129",
-  "https://m.news.nate.com/view/20261209n22977",
-  "https://m.news.nate.com/view/20261214n13851",
-  "https://m.news.nate.com/view/20261204n08616",
-  "https://sports.news.nate.com/view/20261225n00067",
-  "https://m.news.nate.com/view/20261206n07245",
-  "https://news.nate.com/view/20261217n00278",
-  "https://m.news.nate.com/view/20261218n01558",
-  "https://news.nate.com/view/20261212n07976",
-  "https://www.asiatoday.co.kr/kn/view.php?key=20261221010008696",
-  "https://news.nate.com/view/20261225n00909",
-  "https://www.newspim.com/news/view/20261217000121",
-  "https://m.news.nate.com/view/20261226n05464",
-  "https://www.madtimes.co.kr/news/articleView.html?idxno=30156",
-  "https://sports.khan.co.kr/article/202612021545003/",
-  "https://m.news.nate.com/view/20261120n29256",
-  "https://sports.khan.co.kr/article/202612241105013/",
-  "https://sports.khan.co.kr/article/202612110558003/",
-  "https://www.segye.com/newsView/20261212502555",
-  "https://view.asiae.co.kr/article/2026121617035803159",
-  "https://m.news.nate.com/view/20261210n02277",
-  "https://news.nate.com/view/20261224n01487",
-  "https://news.nate.com/view/20261206n02239",
-  "https://m.news.nate.com/view/20261206n02690",
-  "https://www.kmib.co.kr/article/20261216500266",
-  "https://www.heraldmuse.com/article/10972945",
-  "https://www.newspim.com/news/view/20261224000197",
-  "https://biz.newdaily.co.kr/site/data/html/2026/12/24/2026122450078.html",
-  "https://www.news1.kr/it-science/internet-platform/6383774",
-  "https://www.newspim.com/news/view/20261215000774",
-  "https://m.news.nate.com/view/20261224n19904",
-  "https://view.asiae.co.kr/article/2026111708451123561",
-  "https://www.newspim.com/news/view/20261214000189",
-  "https://www.mydaily.co.kr/page/view/2026122113564315878",
-  "https://m.news.nate.com/view/20261226n01143",
-  "https://m.news.nate.com/view/20261215n08805",
-  "https://www.specialtimes.co.kr/news/articleView.html?idxno=499453",
-  "https://news.nate.com/view/20261206n07127",
-  "https://news.nate.com/view/20261130n28925",
   "https://www.i-boss.co.kr/ab-2877-15335",
-  "https://www.starnewskorea.com/star/2026/12/21/2026122120542785232",
-  "https://m.news.nate.com/view/20261129n12178",
-  "https://www.foodtoday.or.kr/news/article.html?no=209982",
-  "https://view.asiae.co.kr/article/2026121709174874686",
-  "https://www.issuetoday.co.kr/news/article.html?no=62669",
-  "https://newspim.com/news/view/20261214000324",
-  "https://fnnews.com/news/202612141853554725",
-  "https://www.hankyung.com/article/2026103068161",
-  "https://www.insight.co.kr/news/587129",
-  "https://m.news.nate.com/view/20261130n02628",
-  "https://news.nate.com/view/20261226n00237",
-  "https://www.thebigdata.co.kr/view.php?ud=202612201535316792d0a8833aad_23",
-  "https://m.news.nate.com/view/20261225n04828",
-  "https://news.nate.com/view/20261213n05348",
-  "https://m.news.nate.com/view/20261218n17305",
-  "https://www.news1.kr/industry/distribution/6389328",
-  "https://www.newsedu.co.kr/news/articleView.html?idxno=102516",
-  "https://www.newspim.com/news/view/20261222000604",
+  "https://news.nate.com/view/20261216n10093",
+  "https://news.nate.com/view/20261209n33573",
+  "https://m.news.nate.com/view/20261211n30109",
+  "https://m.news.nate.com/view/20261224n19904",
+  "https://www.mydaily.co.kr/page/view/2026122113564315878",
   "https://m.news.nate.com/view/20261215n25405",
-  "https://www.newspim.com/news/view/20261223000861",
-  "https://www.fnnews.com/news/202612211008375067",
-  "https://news.nate.com/view/20261225n02480",
-  "https://m.news.nate.com/view/20261222n15866",
-  "https://news.nate.com/view/20261211n29810",
-  "http://www.efnews.co.kr/news/articleView.html?idxno=133964",
-  "https://m.news.nate.com/view/20261223n28017",
-  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7937",
-  "https://www.hankyung.com/article/202610018614i",
-  "https://view.asiae.co.kr/article/2026121708510614862",
-  "https://www.fnnews.com/news/202611230913157641",
-  "https://m.news.nate.com/view/20261218n02229",
-  "https://news.nate.com/view/20261216n15550",
-  "https://www.nextdaily.co.kr/news/articleView.html?idxno=256114",
+  "https://m.news.nate.com/view/20261222n01739",
+  "https://m.news.nate.com/view/20261128n03796",
+  "https://m.news.nate.com/view/20261221n00371",
+  "https://m.news.nate.com/view/20261215n11517",
+  "https://www.thebigdata.co.kr/view.php?ud=2026120910071539570a47484cf8_23",
+  "https://biz.newdaily.co.kr/site/data/html/2026/12/24/2026122450078.html",
+  "https://www.newspim.com/news/view/20261218000366",
+  "https://news.nate.com/view/20261221n27410",
+  "https://www.madtimes.co.kr/news/articleView.html?idxno=30156",
+  "https://sports.khan.co.kr/article/202612110558003/",
+  "https://m.news.nate.com/view/20261209n22977",
+  "https://m.news.nate.com/view/20261217n05952",
+  "https://m.news.nate.com/view/20261128n04135",
   "https://www.brandbrief.co.kr/news/articleView.html?idxno=7625",
-  "https://www.apparelnews.co.kr/news/news_view/?cat=CAT115&idx=227815",
-  "https://m.news.nate.com/view/20261226n07330",
-  "https://www.i-boss.co.kr/ab-2877-18496",
-  "https://m.news.nate.com/view/20261220n02206",
-  "https://m.news.nate.com/view/20261224n02548",
-  "https://m.newsen.com/news_view.php?uid=202612141344422410",
-  "https://m.news.nate.com/view/20261127n03699",
-  "https://m.news.nate.com/view/20261221n08211",
-  "https://zdnet.co.kr/view/?no=20261207145835",
-  "https://www.newspim.com/news/view/20261224000807",
-  "https://m.news.nate.com/view/20261225n05153",
+  "https://www.thepowernews.co.kr/view.php?ud=20261221085343373037600e7ec7_7",
+  "https://sports.khan.co.kr/article/202612241105013/",
+  "https://news.nate.com/view/20261226n00237",
+  "https://view.asiae.co.kr/article/2026110208202666321",
+  "https://m.news.nate.com/view/20261226n03955",
+  "https://www.madtimes.co.kr/news/articleView.html?idxno=30120",
+  "https://m.news.nate.com/view/20261222n22426",
+  "https://www.apnews.kr/news/articleView.html?idxno=93797",
+  "https://m.news.nate.com/view/20261223n05752",
+  "https://www.g-enews.com/article/Economy/2026/12/202612161406473407740eacf404_1",
+  "https://www.hankyung.com/article/202612236937i",
+  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7097",
+  "https://m.news.nate.com/view/20261223n02379",
+  "https://www.lawissue.co.kr/view.php?ud=20261202180523848204ead0791_12",
+  "https://www.etoday.co.kr/news/view/2661595",
+  "https://m.news.nate.com/view/20261207n18227",
+  "https://www.sisunnews.co.kr/news/articleView.html?idxno=250677",
+  "https://m.news.nate.com/view/20261226n04789",
+  "https://news.nate.com/view/20261218n14563",
+  "https://www.madtimes.co.kr/news/articleView.html?idxno=30110",
+  "https://news.nate.com/view/20261218n27288",
+  "https://www.apnews.kr/news/articleView.html?idxno=3054109",
+  "https://m.news.nate.com/view/20261208n15190",
+  "https://www.segye.com/newsView/20261109503760",
+  "https://m.news.nate.com/view/20261223n32301",
+  "https://www.cnbnews.com/news/articleView.html?idxno=1029603",
+  "https://www.thepowernews.co.kr/view.php?ud=2026120214412126189aeda69934_7",
+  "https://www.news1.kr/it-science/internet-platform/6383774",
+  "https://www.dailian.co.kr/news/view/1729752/%EC%98%A4%ED%95%98%EC%9A%94%EC%9C%A0%EC%97%85-%EC%84%B1%EC%88%98-%ED%8C%9D%EC%97%85-%EC%84%B1%EB%A3%8C%EC%82%AC%ED%9D%98%EA%B0%84-42-2026",
+  "https://www.joongdo.co.kr/web/view.php?key=20261204010001511",
   "https://news.nate.com/view/20261221n03417",
   "https://www.madtimes.co.kr/news/articleView.html?idxno=29818",
-  "https://www.issuetoday.co.kr/news/article.html?no=62602",
-  "https://www.thepowernews.co.kr/view.php?ud=2026120214412126189aeda69934_7",
-  "https://news.nate.com/view/20261226n00837",
-  "https://view.asiae.co.kr/article/2026122113322806680",
-  "https://www.sentv.co.kr/article/view/sentv202612260003",
-  "https://biz.heraldcorp.com/article/10979681",
-  "https://m.news.nate.com/view/20261223n02379",
-  "https://www.sisunnews.co.kr/news/articleView.html?idxno=250677",
-  "https://m.news.nate.com/view/20261115n03560",
-  "https://news.nate.com/view/20261224n03479",
-  "https://www.the-pr.co.kr/news/articleView.html?idxno=63665",
-  "https://m.news.nate.com/view/20261211n01210",
-  "https://www.fnnews.com/news/202612100857343433",
-  "https://m.news.nate.com/view/20261218n08237",
-  "https://www.fnnews.com/news/202612260700340738",
-  "https://m.news.nate.com/view/20261211n31603",
-  "https://www.newspim.com/news/view/20261218000366",
-  "https://news.nate.com/view/20261220n02838",
-  "https://www.newspim.com/news/view/20261216000737",
-  "https://www.madtimes.co.kr/news/articleView.html?idxno=30110",
-  "https://m.news.nate.com/view/20261209n32136",
-  "https://news.nate.com/view/20261218n27288",
-  "https://www.ajunews.com/view/20261222112628798",
-  "https://www.specialtimes.co.kr/news/articleView.html?idxno=486410",
-  "https://www.womentimes.co.kr/news/articleView.html?idxno=108737",
-  "https://www.madtimes.co.kr/news/articleView.html?idxno=29533",
-  "https://news.nate.com/view/20261205n08761",
-  "https://news.nate.com/view/20261129n06754",
-  "https://m.news.nate.com/view/20261222n01739",
-  "https://sports.khan.co.kr/article/202612210836003",
-  "https://www.apnews.kr/news/articleView.html?idxno=3054109",
-  "https://www.monews.co.kr/news/articleView.html?idxno=416648",
-  "https://www.g-enews.com/article/World/2026/12/2026121606102414618c1ed9d56c_1",
-  "https://biz.heraldcorp.com/article/10888970",
-  "https://www.news1.kr/society/education/6397441",
-  "https://m.news.nate.com/view/20261223n05752",
-  "https://www.news1.kr/industry/distribution/6395885",
-  "https://m.news.nate.com/view/20261206n02836",
-  "https://m.news.nate.com/view/20261222n31450",
-  "https://www.madtimes.co.kr/news/articleView.html?idxno=29539",
-  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7567",
-  "https://www.newspim.com/news/view/20261217000561",
-  "https://www.lawissue.co.kr/view.php?ud=20261202180523848204ead0791_12",
-  "https://www.specialtimes.co.kr/news/articleView.html?idxno=501634",
-  "https://www.apnews.kr/news/articleView.html?idxno=3054175",
-  "https://sports.khan.co.kr/article/202612160357003/",
-  "https://www.segye.com/newsView/20261219502288",
-  "https://m.news.nate.com/view/20261215n02693",
-  "https://m.news.nate.com/view/20261223n28061",
-  "https://m.news.nate.com/view/20261209n12256",
-  "http://www.hansbiz.co.kr/news/articleView.html?idxno=895713",
-  "https://www.news1.kr/industry/distribution/6389775",
-  "https://www.segye.com/newsView/20261210516307",
-  "https://news.nate.com/view/20261224n02548",
-  "https://sports.khan.co.kr/article/202612161037003/",
-  "https://m.news.nate.com/view/20261215n11517",
-  "https://www.viva100.com/article/20261221500602",
-  "https://news.nate.com/view/20261226n01355",
-  "https://news.nate.com/view/20261225n01595",
-  "https://m.news.nate.com/view/20261213n02873",
-  "https://www.news2day.co.kr/article/20261208500378",
-  "https://m.news.nate.com/view/20261128n03796",
-  "https://www.fnnews.com/news/202612171341110679",
-  "https://view.asiae.co.kr/article/2026121411352195773",
-  "https://www.etoday.co.kr/news/view/2664327",
-  "https://www.vogue.co.kr/2026/12/17/%EC%A0%80%EC%8A%A4%ED%8B%B4-%EB%B9%84%EB%B2%84-%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%9D%BC%ED%81%AC-%ED%95%9C%EA%B5%AD-%EA%B3%B5%EC%8B%9D-%EC%98%A8%EB%9D%BC%EC%9D%B8-%EC%8A%A4%ED%86%A0%EC%96%B4-%EC%98%A4",
-  "https://ajunews.com/view/20261223182750718",
-  "https://www.news1.kr/industry/distribution/6386894",
-  "https://www.fnnews.com/news/202612211016256387",
-  "https://m.news.nate.com/view/20261209n37084",
-  "https://m.news.nate.com/view/20261206n03803",
-  "https://www.newspim.com/news/view/20261222000377",
-  "https://m.news.nate.com/view/20261222n01901",
-  "https://m.news.nate.com/view/20261214n05134",
-  "https://weekly.hankooki.com/news/articleView.html?idxno=7199841",
-  "https://news.nate.com/view/20261225n05370",
-  "https://www.newspim.com/news/view/20261224000118",
-  "https://www.unicornfactory.co.kr/article/2026122315093384375",
-  "https://www.sentv.co.kr/article/view/sentv202612230120",
-  "https://www.seoul.co.kr/news/peoples/2026/12/03/20261203024005",
-  "https://www.apnews.kr/news/articleView.html?idxno=3053835",
-  "https://m.news.nate.com/view/20261224n08207",
-  "https://m.news.nate.com/view/20261222n15945",
-  "https://www.newspim.com/news/view/20261216000316",
-  "https://m.news.nate.com/view/20261226n05579",
-  "https://m.news.nate.com/view/20261223n32301",
-  "https://m.news.nate.com/view/20261226n03955",
-  "https://m.news.nate.com/view/20261210n02783",
-  "https://www.fnnews.com/news/202612181325051813",
-  "https://www.news1.kr/bio/pharmaceutical-bio/6364392",
-  "https://news.nate.com/view/20261226n03837",
-  "https://www.etnews.com/20261216000072",
-  "https://squaremedia.news/a/20261219-vustwm/",
-  "https://www.tenasia.co.kr/article/2026122128164",
-  "https://biz.heraldcorp.com/article/10956476",
-  "https://www.fnnews.com/news/202611040938071669",
-  "http://www.breaknews.com/1248636",
-  "https://www.stardailynews.co.kr/news/articleView.html?idxno=604774",
-  "http://e-patentnews.com/16121",
-  "https://m.news.nate.com/view/20261226n02030",
-  "https://www.fnnews.com/news/202612211055077545",
-  "https://www.segye.com/newsView/20261224508499",
-  "https://fnnews.com/news/202612150854427073",
-  "https://m.news.nate.com/view/20261218n08487",
-  "https://m.news.nate.com/view/20261221n01938",
-  "https://www.newspim.com/news/view/20261215000872",
-  "https://www.segye.com/newsView/20261221505401",
-  "https://dailian.co.kr/news/view/1729726/%ED%95%9C%EC%84%AC-%ED%8F%90%EA%B8%B0-%EC%9D%98%EB%A5%98%EB%A1%9C-%EC%95%84%EB%8F%99%EC%9A%A9-%EB%A8%B8%ED%94%8C%EB%9F%AC-%EC%A0%9C%EC%9E%91-2026",
-  "https://v.daum.net/v/20261003153211428",
-  "https://www.lawissue.co.kr/view.php?ud=20261216155518693204ead0791_12",
-  "https://news.nate.com/view/20261218n14563",
-  "https://www.hankyung.com/article/202612188656i",
-  "https://www.newspim.com/news/view/20261209000440",
-  "https://m.news.nate.com/view/20261215n34064",
-  "https://m.news.nate.com/view/20261204n08133",
-  "https://www.lawissue.co.kr/view.php?ud=202612151635477919204ead0791_12",
-  "https://www.fnnews.com/news/202611101530446737",
-  "https://www.fnnews.com/news/202612171030125461",
-  "https://www.etoday.co.kr/news/view/2662856",
-  "https://www.slist.kr/news/articleView.html?idxno=792147",
-  "https://www.news-wa.com/article/automobiles/new-car/2026/12/03/20261203500059",
-  "https://m.news.nate.com/view/20261217n05952",
-  "https://m.news.nate.com/view/20261226n00905",
-  "https://m.news.nate.com/view/20261221n08191",
-  "https://www.fnnews.com/news/202612220833343633",
-  "https://m.news.nate.com/view/20261218n26265",
-  "https://www.mydaily.co.kr/page/view/2026121314253470687",
-  "https://www.madtimes.co.kr/news/articleView.html?idxno=29907",
-  "https://view.asiae.co.kr/article/2026110909231267445",
-  "https://news.nate.com/view/20261213n05384",
-  "https://fnnews.com/news/202612160934544049",
-  "https://m.news.nate.com/view/20261208n15190",
-  "https://m.news.nate.com/view/20261207n14883",
-  "https://www.handmk.com/news/articleView.html?idxno=46292",
-  "https://www.etnews.com/20261217000160",
-  "https://m.news.nate.com/view/20261119n09715",
-  "https://m.news.nate.com/view/20261220n01582",
-  "https://www.thebigdata.co.kr/view.php?ud=20261102154939958437600e7ec7_23",
-  "https://www.lawissue.co.kr/view.php?ud=202612210822477969204ead0791_12",
-  "https://www.asiatoday.co.kr/kn/view.php?key=20261221010008522",
-  "https://www.etoday.co.kr/news/view/2661151",
-  "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612170086",
-  "https://zdnet.co.kr/view/?no=20261216104721",
-  "https://www.mobiinside.co.kr/2026/12/11/ad-zip-2026-december-week-1/",
-  "https://m.news.nate.com/view/20261205n02085",
-  "https://news.nate.com/view/20261209n33573",
-  "https://www.asiatoday.co.kr/kn/view.php?key=20261210010004082",
-  "https://www.venturesquare.net/1117901/",
-  "https://www.mydaily.co.kr/page/view/2026122117492135488",
-  "https://www.segye.com/newsView/20261109503760",
-  "https://m.news.nate.com/view/20261211n30109",
-  "https://www.apnews.kr/news/articleView.html?idxno=1388949",
-  "https://www.apnews.kr/news/articleView.html?idxno=3053867",
-  "https://m.news.nate.com/view/20261209n19850",
-  "https://www.fnnews.com/news/202611131030412091",
-  "https://www.dailian.co.kr/news/view/1729752/%EC%98%A4%ED%95%98%EC%9A%94%EC%9C%A0%EC%97%85-%EC%84%B1%EC%88%98-%ED%8C%9D%EC%97%85-%EC%84%B1%EB%A3%8C%EC%82%AC%ED%9D%98%EA%B0%84-42-2026",
-  "https://m.news.nate.com/view/20261224n00932",
-  "https://m.news.nate.com/view/20261214n01683",
-  "https://www.newspim.com/news/view/20261224000173",
-  "https://www.fnnews.com/news/202610261844452051",
-  "https://news.nate.com/view/20261213n06199",
-  "https://www.lawissue.co.kr/view.php?ud=2026122211254628929817d053b9_12",
-  "https://newspim.com/news/view/20261208000192",
-  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7097",
   "https://www.insight.co.kr/news/582523",
-  "https://segye.com/newsView/20261224503967",
-  "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02030326645679176",
-  "https://www.wikitree.co.kr/articles/1174915",
+  "https://biz.heraldcorp.com/article/10888970",
+  "https://m.news.nate.com/view/20261225n01783",
+  "https://m.news.nate.com/view/20261206n07245",
+  "https://www.segye.com/newsView/20261212502555",
+  "https://www.news1.kr/industry/distribution/6389775",
+  "https://m.news.nate.com/view/20261218n08237",
   "https://www.fnnews.com/news/202612210932005574",
-  "https://view.asiae.co.kr/article/2026110209240566470",
-  "https://www.i-boss.co.kr/ab-2877-16819",
-  "https://news.nate.com/view/20261224n00344",
-  "https://news.nate.com/view/20261223n21394",
-  "https://sports.khan.co.kr/article/202612150622003",
-  "https://m.news.nate.com/view/20261209n02910",
-  "https://biz.newdaily.co.kr/site/data/html/2026/12/22/2026122250127.html",
-  "https://biz.newdaily.co.kr/site/data/html/2026/12/17/2026121750048.html",
-  "https://m.news.nate.com/view/20261217n02447",
-  "https://www.hankyung.com/article/202612175554g",
-  "https://www.topstarnews.net/news/articleView.html?idxno=16298428",
+  "https://www.madtimes.co.kr/news/articleView.html?idxno=29533",
+  "https://news.nate.com/view/20261226n03837",
+  "https://www.newspim.com/news/view/20261224000118",
+  "https://www.fnnews.com/news/202612100857343433",
+  "https://newspim.com/news/view/20261214000324",
+  "https://www.thepublic.kr/news/articleView.html?idxno=324844",
+  "https://www.it-b.co.kr/news/articleView.html?idxno=91239",
+  "https://news.nate.com/view/20261220n02838",
+  "https://www.newspim.com/news/view/20261215000872",
+  "https://www.fnnews.com/news/202611131030412091",
+  "https://www.lawissue.co.kr/view.php?ud=202612151635477919204ead0791_12",
+  "https://www.newspim.com/news/view/20261217000561",
+  "https://www.fnnews.com/news/202612181325051813",
+  "https://news.nate.com/view/20261224n01487",
+  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7567",
+  "https://m.news.nate.com/view/20261226n00353",
+  "https://www.issuetoday.co.kr/news/article.html?no=62669",
+  "https://www.viva100.com/article/20261221500602",
   "https://www.fnnews.com/news/202612101116224779",
+  "https://www.newspim.com/news/view/20261217000137",
+  "https://weekly.hankooki.com/news/articleView.html?idxno=7199841",
+  "https://www.specialtimes.co.kr/news/articleView.html?idxno=493331",
+  "https://www.etoday.co.kr/news/view/2649927",
+  "https://www.heraldmuse.com/article/10972945",
+  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7944",
+  "https://m.news.nate.com/view/20261226n07330",
+  "https://www.etnews.com/20261216000072",
+  "https://view.asiae.co.kr/article/2026122113322806680",
+  "https://www.segye.com/newsView/20261224508499",
+  "https://m.news.nate.com/view/20261218n28169",
+  "https://news.nate.com/view/20261224n02548",
+  "https://news.nate.com/view/20261216n15550",
+  "https://www.i-boss.co.kr/ab-2877-16819",
+  "https://m.news.nate.com/view/20261225n10550",
+  "https://news.nate.com/view/20261226n00837",
+  "https://www.hankyung.com/article/202612188656i",
+  "https://m.news.nate.com/view/20261208n02112",
+  "https://m.news.nate.com/view/20261206n02836",
+  "https://m.news.nate.com/view/20261222n16140",
+  "https://www.joongangenews.com/news/articleView.html?idxno=571909",
+  "https://www.newspim.com/news/view/20261222000604",
+  "https://m.news.nate.com/view/20261210n02277",
+  "https://www.madtimes.co.kr/news/articleView.html?idxno=29539",
+  "https://view.asiae.co.kr/article/2026122309512018662",
+  "https://m.news.nate.com/view/20261223n28061",
+  "https://www.news1.kr/industry/sb-founded/6392063",
+  "https://www.newspim.com/news/view/20261223000861",
+  "https://news.nate.com/view/20261224n07766",
+  "https://m.news.nate.com/view/20261217n12637",
+  "https://m.news.nate.com/view/20261204n08133",
+  "https://newspim.com/news/view/20261208000192",
+  "https://m.news.nate.com/view/20261115n03560",
+  "https://www.etoday.co.kr/news/view/2665177",
+  "https://sports.news.nate.com/view/20261225n00067",
+  "https://www.the-pr.co.kr/news/articleView.html?idxno=63665",
+  "https://zdnet.co.kr/view/?no=20261217093232",
+  "https://m.news.nate.com/view/20261215n08805",
+  "https://m.news.nate.com/view/20261218n17305",
+  "https://m.news.nate.com/view/20261201n19767",
+  "https://www.lawissue.co.kr/view.php?ud=2026122211254628929817d053b9_12",
+  "https://www.ajunews.com/view/20261221171453133",
+  "https://m.news.nate.com/view/20261001n25831",
+  "http://www.hansbiz.co.kr/news/articleView.html?idxno=895713",
+  "https://m.news.nate.com/view/20261127n03699",
+  "https://www.lawissue.co.kr/view.php?ud=202612071404314017204ead0791_12",
+  "https://m.news.nate.com/view/20261222n05669",
+  "https://www.fnnews.com/news/202611101530446737",
+  "https://view.asiae.co.kr/article/2026121710564831675",
+  "https://m.news.nate.com/view/20261216n13240",
+  "https://sports.khan.co.kr/article/202612161037003/",
+  "https://biz.heraldcorp.com/article/10956476",
+  "https://www.newspim.com/news/view/20261222000377",
+  "https://www.slist.kr/news/articleView.html?idxno=792147",
+  "https://view.asiae.co.kr/article/2026121708510614862",
+  "https://www.newspim.com/news/view/20261215000774",
+  "https://www.fnnews.com/news/202612151455406576",
+  "https://kr.investing.com/news/stock-market-news/article-2214109",
+  "https://www.specialtimes.co.kr/news/articleView.html?idxno=499453",
+  "https://www.thebigdata.co.kr/view.php?ud=202612061911006762d0a8833aad_23",
+  "https://www.madtimes.co.kr/news/articleView.html?idxno=29907",
+  "https://m.news.nate.com/view/20261216n35106",
+  "https://www.womentimes.co.kr/news/articleView.html?idxno=108737",
+  "https://biz.heraldcorp.com/article/10972602",
+  "https://m.news.nate.com/view/20261207n04781",
+  "https://m.news.nate.com/view/20261119n09715",
+  "https://www.lawissue.co.kr/view.php?ud=20261216155518693204ead0791_12",
+  "https://squaremedia.news/a/20261219-vustwm/",
+  "https://www.brandbrief.co.kr/news/articleView.html?idxno=10384",
+  "https://www.fnnews.com/news/202612241726460446",
+  "https://news.nate.com/view/20261206n02239",
+  "https://m.news.nate.com/view/20261226n00399",
+  "https://zdnet.co.kr/view/?no=20261216104721",
+  "https://news.nate.com/view/20261212n07976",
+  "https://news.nate.com/view/20261205n04976",
+  "https://news.nate.com/view/20261205n08761",
+  "https://www.wikitree.co.kr/articles/1174915",
+  "https://view.asiae.co.kr/article/2026110209240566470",
+  "https://www.apnews.kr/news/articleView.html?idxno=3053867",
+  "https://www.fnnews.com/news/202612211458249730",
+  "https://m.news.nate.com/view/20261217n02447",
+  "https://www.nextdaily.co.kr/news/articleView.html?idxno=256114",
+  "https://news.nate.com/view/20261224n03479",
+  "https://www.news-wa.com/article/automobiles/new-car/2026/12/03/20261203500059",
+  "https://www.asiatoday.co.kr/kn/view.php?key=20261210010004082",
+  "https://m.news.nate.com/view/20261215n34064",
+  "https://m.news.nate.com/view/20261222n01901",
+  "https://www.news2day.co.kr/article/20261208500378",
+  "http://e-patentnews.com/16121",
   "https://www.bntnews.co.kr/article/view/bnt202612240091",
   "https://m.news.nate.com/view/20261218n27468",
-  "https://www.news1.kr/industry/distribution/6389651",
-  "https://m.news.nate.com/view/20261220n01589",
-  "https://m.news.nate.com/view/20261225n10550",
-  "https://www.fnnews.com/news/202612151455406576",
-  "https://www.ajunews.com/view/20261221171453133",
-  "https://www.thepowernews.co.kr/view.php?ud=20261221085343373037600e7ec7_7",
-  "https://zdnet.co.kr/view/?no=20261217102827",
-  "https://m.news.nate.com/view/20261210n26708",
-  "https://m.news.nate.com/view/20261216n35106",
-  "https://biz.heraldcorp.com/article/10972602",
-  "https://view.asiae.co.kr/article/2026122309512018662",
-  "https://www.cnbnews.com/news/articleView.html?idxno=1029603",
-  "https://m.news.nate.com/view/20261215n03019",
-  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7944",
-  "https://ditoday.com/?p=89331",
-  "https://www.fnnews.com/news/202612241726460446",
-  "https://www.sentv.co.kr/article/view/sentv202612020054",
-  "https://news.nate.com/view/20261224n05128",
-  "https://www.thepowernews.co.kr/view.php?ud=202612231033532771de3f0aa1be_7",
-  "https://m.news.nate.com/view/20261225n01783",
-  "https://www.etoday.co.kr/news/view/2661595",
-  "https://www.apnews.kr/news/articleView.html?idxno=3054103",
-  "https://www.etoday.co.kr/news/view/2649927",
-  "https://www.newsis.com/view/NISX20261114_0003868006",
-  "https://m.news.nate.com/view/20261217n12637",
-  "https://view.asiae.co.kr/article/2026121409335791483",
-  "https://m.news.nate.com/view/20261222n22426",
-  "https://m.news.nate.com/view/20261218n02384",
-  "https://view.asiae.co.kr/article/2026122211401020260",
-  "https://m.news.nate.com/view/20261222n16140",
-  "https://view.asiae.co.kr/article/2026121710564831675",
-  "https://m.news.nate.com/view/20261201n19767",
-  "https://m.news.nate.com/view/20261207n04781",
-  "https://www.joongdo.co.kr/web/view.php?key=20261204010001511",
-  "https://m.news.nate.com/view/20261211n19432",
-  "https://view.asiae.co.kr/article/2026110208202666321",
-  "https://www.thepublic.kr/news/articleView.html?idxno=324844",
-  "https://news.nate.com/view/20261226n02505",
-  "https://www.news1.kr/industry/sb-founded/6392063",
-  "https://www.fnnews.com/news/202612141729586836",
-  "https://www.brandbrief.co.kr/news/articleView.html?idxno=10384",
-  "https://m.news.nate.com/view/20261130n26379",
-  "https://www.topstarnews.net/news/articleView.html?idxno=16302462",
-  "https://news.nate.com/view/20261216n10093",
-  "https://www.mobiinside.co.kr/2026/12/18/ad-zip-2026-december-week-2/",
-  "https://news.nate.com/view/20261222n05641",
-  "https://www.madtimes.co.kr/news/articleView.html?idxno=29115",
-  "https://m.news.nate.com/view/20261224n02995",
-  "https://m.news.nate.com/view/20261217n02769",
-  "https://m.news.nate.com/view/20261215n03215",
-  "https://www.madtimes.co.kr/news/articleView.html?idxno=30107",
-  "https://www.newspim.com/news/view/20261211000417",
-  "https://www.hg-times.com/news/articleView.html?idxno=307387",
-  "https://m.news.nate.com/view/20261226n00399",
-  "https://www.seoul.co.kr/news/economy/2026/11/23/20261123500195",
-  "https://news.nate.com/view/20261222n00107",
-  "https://m.news.nate.com/view/20261222n05669",
-  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7938",
-  "https://m.news.nate.com/view/20261207n00085",
-  "https://www.news1.kr/industry/general-industry/6397040",
-  "https://m.news.nate.com/view/20261225n01260",
-  "https://m.news.nate.com/view/20261206n04885",
-  "https://m.news.nate.com/view/20261204n01764",
-  "https://www.news1.kr/industry/distribution/6337333",
-  "https://zdnet.co.kr/view/?no=20261217093232",
-  "https://kr.investing.com/news/stock-market-news/article-2214109",
-  "https://news.nate.com/view/20261221n27410",
-  "https://www.e-science.co.kr/news/articleView.html?idxno=142427",
-  "https://news.nate.com/view/20261205n04976",
-  "https://m.news.nate.com/view/20261222n12516",
-  "https://m.news.nate.com/view/20261207n04822",
-  "https://m.news.nate.com/view/20261226n00353",
-  "https://www.ddaily.co.kr/page/view/2026120916110947345",
-  "https://m.news.nate.com/view/20261001n25831",
-  "https://m.news.nate.com/view/20261224n11185",
-  "https://fnnews.com/news/202612181112367123",
-  "https://www.etoday.co.kr/news/view/2662344",
-  "https://m.news.nate.com/view/20261225n04406",
-  "https://www.apnews.kr/news/articleView.html?idxno=93797",
-  "https://m.news.nate.com/view/20261221n00371",
-  "https://www.madtimes.co.kr/news/articleView.html?idxno=30120",
-  "https://www.ftoday.co.kr/news/articleView.html?idxno=372498",
-  "https://news.nate.com/view/20261224n07956",
-  "https://www.joongangenews.com/news/articleView.html?idxno=571909",
-  "https://www.specialtimes.co.kr/news/articleView.html?idxno=493331",
-  "https://www.ddaily.co.kr/page/view/2026120308290576696",
-  "https://www.newspim.com/news/view/20261217000899",
-  "https://www.lawissue.co.kr/view.php?ud=202612071404314017204ead0791_12",
-  "https://m.news.nate.com/view/20261224n08276",
-  "https://www.fnnews.com/news/202612211458249730",
-  "https://www.segye.com/newsView/20261226501437",
-  "https://www.thebigdata.co.kr/view.php?ud=2026120910071539570a47484cf8_23",
-  "https://www.g-enews.com/article/Economy/2026/12/202612161406473407740eacf404_1",
-  "https://www.newspim.com/news/view/20261217000137",
-  "https://www.it-b.co.kr/news/articleView.html?idxno=91239",
-  "https://isplus.com/article/view/isp202610080094",
-  "https://m.news.nate.com/view/20261216n13240",
-  "https://www.betanews.net/article/view/beta202612160053",
-  "https://m.news.nate.com/view/20261218n28169",
-  "https://www.lawissue.co.kr/view.php?ud=2026122416594559399aeda69934_12",
-  "https://m.news.nate.com/view/20261128n04135",
+  "https://www.apparelnews.co.kr/news/news_view/?cat=CAT115&idx=227815",
+  "https://www.fnnews.com/news/202612211016256387",
+  "https://news.nate.com/view/20261130n28925",
+  "https://www.newspim.com/news/view/20261209000440",
+  "https://m.news.nate.com/view/20261209n37084",
+  "https://m.news.nate.com/view/20261225n04828",
+  "https://www.venturesquare.net/1117901/",
   "https://www.ajunews.com/view/20261202112126932",
+  "https://www.thebigdata.co.kr/view.php?ud=20261102154939958437600e7ec7_23",
   "https://www.the-pr.co.kr/news/articleView.html?idxno=63450",
-  "https://www.newspim.com/news/view/20261224000929",
-  "https://m.news.nate.com/view/20261222n08408",
+  "https://www.thebigdata.co.kr/view.php?ud=202611161108368779df3c2a17b7_23",
+  "https://www.madtimes.co.kr/news/articleView.html?idxno=30107",
+  "https://news.nate.com/view/20261222n05641",
+  "https://m.news.nate.com/view/20261218n02384",
+  "https://m.news.nate.com/view/20261225n06948",
+  "https://m.news.nate.com/view/20261206n02690",
+  "https://news.nate.com/view/20261129n06754",
+  "https://www.madtimes.co.kr/news/articleView.html?idxno=29817",
+  "https://www.monews.co.kr/news/articleView.html?idxno=416648",
+  "https://news.nate.com/view/20261224n05128",
+  "https://m.news.nate.com/view/20261129n12178",
+  "https://m.news.nate.com/view/20261211n31603",
+  "https://news.nate.com/view/20261206n07127",
+  "https://www.seoul.co.kr/news/peoples/2026/12/03/20261203024005",
+  "https://m.news.nate.com/view/20261205n03824",
+  "https://www.etoday.co.kr/news/view/2664327",
+  "https://ajunews.com/view/20261223182750718",
+  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7897",
+  "https://www.starnewskorea.com/star/2026/12/21/2026122120542785232",
+  "https://www.apnews.kr/news/articleView.html?idxno=3054103",
+  "https://m.news.nate.com/view/20261225n05153",
+  "https://www.news1.kr/industry/distribution/6389651",
+  "https://www.etoday.co.kr/news/view/2662856",
+  "https://news.nate.com/view/20261226n02505",
+  "https://m.news.nate.com/view/20261222n15866",
+  "https://www.thepowernews.co.kr/view.php?ud=202612231033532771de3f0aa1be_7",
+  "https://www.shinsegaegroupnewsroom.com/casamia-unveils-rest-here-santa-holiday-film/",
+  "https://news.nate.com/view/20261224n07956",
+  "https://biz.heraldcorp.com/article/10979681",
+  "https://www.apnews.kr/news/articleView.html?idxno=3053835",
+  "https://ditoday.com/?p=89331",
+  "https://sports.khan.co.kr/article/202612021545003/",
+  "https://sports.khan.co.kr/article/202612150622003",
   "https://industryjournal.co.kr/news/248494",
-  "https://www.hankyung.com/article/202612236937i",
-  "https://m.news.nate.com/view/20261205n03824"
+  "https://www.apnews.kr/news/articleView.html?idxno=1388949",
+  "https://news.nate.com/view/20261223n21394",
+  "https://www.fnnews.com/news/202612171341110679",
+  "https://www.vogue.co.kr/2026/12/17/%EC%A0%80%EC%8A%A4%ED%8B%B4-%EB%B9%84%EB%B2%84-%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%9D%BC%ED%81%AC-%ED%95%9C%EA%B5%AD-%EA%B3%B5%EC%8B%9D-%EC%98%A8%EB%9D%BC%EC%9D%B8-%EC%8A%A4%ED%86%A0%EC%96%B4-%EC%98%A4",
+  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7938",
+  "https://www.campaigninsight.co.kr/news/articleView.html?idxno=7937",
+  "https://www.starnewskorea.com/business-life/2026/12/01/2026120110431435858",
+  "https://m.news.nate.com/view/20261223n28017",
+  "https://fnnews.com/news/202612160934544049",
+  "https://m.news.nate.com/view/20261222n12516",
+  "https://www.i-boss.co.kr/ab-2877-18496",
+  "https://www.hg-times.com/news/articleView.html?idxno=307387",
+  "https://www.fnnews.com/news/202611040938071669",
+  "https://www.fnnews.com/news/202611230913157641",
+  "https://www.issuetoday.co.kr/news/article.html?no=62602",
+  "https://www.segye.com/newsView/20261210516307",
+  "https://fnnews.com/news/202612181112367123",
+  "https://news.nate.com/view/20261225n02480",
+  "https://view.asiae.co.kr/article/2026121411352195773",
+  "https://www.newspim.com/news/view/20261214000189",
+  "https://biz.heraldcorp.com/article/10973803",
+  "https://www.news1.kr/industry/distribution/6386894",
+  "https://m.news.nate.com/view/20261220n01582",
+  "https://www.mydaily.co.kr/page/view/2026122117492135488",
+  "https://www.specialtimes.co.kr/news/articleView.html?idxno=486410",
+  "https://news.nate.com/view/20261225n01595",
+  "https://m.news.nate.com/view/20261218n01558",
+  "https://www.ajunews.com/view/20261222112628798",
+  "https://sports.khan.co.kr/article/202612160357003/",
+  "https://m.news.nate.com/view/20261221n01938",
+  "https://www.newspim.com/news/view/20261217000121",
+  "https://www.sentv.co.kr/article/view/sentv202612260003",
+  "https://www.fnnews.com/news/202612260700340738",
+  "https://www.ddaily.co.kr/page/view/2026120308290576696",
+  "https://view.asiae.co.kr/article/2026121617035803159",
+  "https://www.thebigdata.co.kr/view.php?ud=202612201535316792d0a8833aad_23",
+  "https://www.hankyung.com/article/202611119273g",
+  "https://www.sentv.co.kr/article/view/sentv202612230120",
+  "https://m.news.nate.com/view/20261207n14883",
+  "https://news.nate.com/view/20261226n01355",
+  "https://www.news1.kr/industry/general-industry/6397040",
+  "http://www.efnews.co.kr/news/articleView.html?idxno=133964",
+  "https://m.news.nate.com/view/20261204n01764",
+  "https://www.newspim.com/news/view/20261211000417",
+  "https://biz.newdaily.co.kr/site/data/html/2026/12/22/2026122250127.html",
+  "https://zdnet.co.kr/view/?no=20261207145835",
+  "https://m.news.nate.com/view/20261214n01683",
+  "https://news.nate.com/view/20261225n05370",
+  "https://isplus.com/article/view/isp202610080094",
+  "https://m.news.nate.com/view/20261214n13851",
+  "https://m.news.nate.com/view/20261225n04406",
+  "https://view.asiae.co.kr/article/2026121709174874686",
+  "https://news.nate.com/view/20261211n29810",
+  "https://www.newspim.com/news/view/20261224000807",
+  "https://view.asiae.co.kr/article/2026121409335791483",
+  "https://m.news.nate.com/view/20261206n03803",
+  "https://www.newspim.com/news/view/20261217000899",
+  "https://www.lawissue.co.kr/view.php?ud=2026122416594559399aeda69934_12",
+  "https://www.thebigdata.co.kr/view.php?ud=202612211503074047d0a8833aad_23",
+  "https://www.newspim.com/news/view/20261224000173",
+  "https://www.newsedu.co.kr/news/articleView.html?idxno=102516",
+  "https://m.news.nate.com/view/20261209n32136",
+  "https://www.ddaily.co.kr/page/view/2026122109291201273",
+  "https://m.news.nate.com/view/20261215n03019",
+  "https://www.segye.com/newsView/20261219502288",
+  "https://jbjnews.com/news/articleView.html?idxno=333857",
+  "https://fnnews.com/news/202612150854427073",
+  "https://m.news.nate.com/view/20261226n00905",
+  "https://m.news.nate.com/view/20261221n08211",
+  "https://m.news.nate.com/view/20261220n02206",
+  "https://www.stardailynews.co.kr/news/articleView.html?idxno=604774",
+  "https://m.news.nate.com/view/20261226n02030",
+  "https://news.nate.com/view/20261213n06199",
+  "https://m.news.nate.com/view/20261210n02783",
+  "https://m.news.nate.com/view/20261211n01210",
+  "https://www.mobiinside.co.kr/2026/12/11/ad-zip-2026-december-week-1/",
+  "https://m.news.nate.com/view/20261217n02769",
+  "https://sports.khan.co.kr/article/202612210836003",
+  "https://m.news.nate.com/view/20261209n12256",
+  "https://dailian.co.kr/news/view/1729726/%ED%95%9C%EC%84%AC-%ED%8F%90%EA%B8%B0-%EC%9D%98%EB%A5%98%EB%A1%9C-%EC%95%84%EB%8F%99%EC%9A%A9-%EB%A8%B8%ED%94%8C%EB%9F%AC-%EC%A0%9C%EC%9E%91-2026",
+  "https://m.news.nate.com/view/20261224n02995",
+  "https://m.news.nate.com/view/20261220n01589",
+  "https://m.news.nate.com/view/20261225n04679",
+  "https://www.etoday.co.kr/news/view/2661151",
+  "https://www.segye.com/newsView/20261221505401",
+  "https://m.news.nate.com/view/20261215n03215",
+  "https://m.news.nate.com/view/20261224n00932",
+  "https://www.newsis.com/view/NISX20261114_0003868006",
+  "https://view.asiae.co.kr/article/2026110909231267445",
+  "https://www.ddaily.co.kr/page/view/2026120916110947345",
+  "https://m.news.nate.com/view/20261209n19850",
+  "https://www.etnews.com/20261217000160",
+  "https://m.news.nate.com/view/20261130n26379",
+  "https://www.news1.kr/bio/pharmaceutical-bio/6364392",
+  "https://www.betanews.net/article/view/beta202612160053",
+  "https://fnnews.com/news/202612141853554725",
+  "https://squaremedia.news/a/20261219-q95eyd/",
+  "https://m.news.nate.com/view/20261224n02548",
+  "https://news.nate.com/view/20261213n05384",
+  "https://www.newspim.com/news/view/20261216000737",
+  "https://m.news.nate.com/view/20261221n08191",
+  "https://www.hankyung.com/article/202610018614i",
+  "http://www.breaknews.com/1248636",
+  "https://www.insight.co.kr/news/587129",
+  "https://www.fnnews.com/news/202612220833343633",
+  "https://m.news.nate.com/view/20261207n00085",
+  "https://news.nate.com/view/20261222n15941",
+  "https://m.news.nate.com/view/20261215n02693",
+  "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02030326645679176",
+  "https://m.news.nate.com/view/20261226n05579",
+  "https://www.topstarnews.net/news/articleView.html?idxno=16302462",
+  "https://www.news1.kr/industry/distribution/6389328",
+  "https://news.nate.com/view/20261225n00909",
+  "https://m.news.nate.com/view/20261226n01143",
+  "https://m.news.nate.com/view/20261224n08276",
+  "https://m.news.nate.com/view/20261130n02628",
+  "https://view.asiae.co.kr/article/2026122211401020260",
+  "https://www.foodtoday.or.kr/news/article.html?no=209982",
+  "https://www.madtimes.co.kr/news/articleView.html?idxno=30129",
+  "https://m.news.nate.com/view/20261222n15945",
+  "https://m.news.nate.com/view/20261218n26265",
+  "https://www.etoday.co.kr/news/view/2662344",
+  "https://www.tenasia.co.kr/article/2026122128164",
+  "https://m.news.nate.com/view/20261213n02873",
+  "https://m.news.nate.com/view/20261207n04822",
+  "https://www.specialtimes.co.kr/news/articleView.html?idxno=501634",
+  "https://m.news.nate.com/view/20261222n31450",
+  "https://www.ftoday.co.kr/news/articleView.html?idxno=372498",
+  "https://news.nate.com/view/20261222n00107",
+  "https://news.nate.com/view/20261213n05348",
+  "https://www.g-enews.com/article/World/2026/12/2026121606102414618c1ed9d56c_1",
+  "https://www.newspim.com/news/view/20261216000316",
+  "https://www.fnnews.com/news/202612171030125461",
+  "https://www.newspim.com/news/view/20261224000929",
+  "https://www.hankyung.com/article/2026103068161",
+  "https://m.news.nate.com/view/20261205n02085",
+  "https://m.news.nate.com/view/20261209n02910",
+  "https://news.nate.com/view/20261224n00344",
+  "https://m.news.nate.com/view/20261226n05464",
+  "https://www.seoul.co.kr/news/economy/2026/11/23/20261123500195",
+  "https://www.e-science.co.kr/news/articleView.html?idxno=142427",
+  "https://www.fnnews.com/news/202612141729586836",
+  "https://m.news.nate.com/view/20261222n08408",
+  "https://m.news.nate.com/view/20261206n04885",
+  "https://m.news.nate.com/view/20261120n29256",
+  "https://m.newsen.com/news_view.php?uid=202612141344422410",
+  "https://www.news1.kr/industry/distribution/6337333",
+  "https://v.daum.net/v/20261003153211428",
+  "https://www.topstarnews.net/news/articleView.html?idxno=16298428",
+  "https://m.news.nate.com/view/20261218n02229",
+  "https://m.news.nate.com/view/20261224n11185",
+  "https://m.news.nate.com/view/20261224n08207",
+  "https://www.mydaily.co.kr/page/view/2026121314253470687",
+  "https://www.fnnews.com/news/202610261844452051",
+  "https://www.fnnews.com/news/202612211055077545",
+  "https://www.handmk.com/news/articleView.html?idxno=46292",
+  "https://www.asiatoday.co.kr/kn/view.php?key=20261221010008696",
+  "https://www.segye.com/newsView/20261226501437",
+  "https://m.news.nate.com/view/20261218n08487",
+  "https://www.madtimes.co.kr/news/articleView.html?idxno=29115",
+  "https://www.lawissue.co.kr/view.php?ud=202612210822477969204ead0791_12",
+  "https://www.kmib.co.kr/article/20261216500266",
+  "https://m.news.nate.com/view/20261204n08616",
+  "https://news.nate.com/view/20261217n00278",
+  "https://segye.com/newsView/20261224503967",
+  "https://m.news.nate.com/view/20261214n05134",
+  "https://www.fnnews.com/news/202612211008375067",
+  "https://www.news1.kr/society/education/6397441",
+  "https://m.news.nate.com/view/20261210n26708",
+  "https://m.news.nate.com/view/20261211n19432",
+  "https://www.hankyung.com/article/202612175554g",
+  "https://www.betanews.net/article/view/beta202612240100",
+  "https://www.newspim.com/news/view/20261216000734",
+  "https://www.newspim.com/news/view/20261224000197",
+  "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612170086",
+  "https://zdnet.co.kr/view/?no=20261217102827",
+  "https://www.news1.kr/industry/distribution/6395885",
+  "https://biz.newdaily.co.kr/site/data/html/2026/12/17/2026121750048.html",
+  "https://www.unicornfactory.co.kr/article/2026122315093384375",
+  "https://www.mobiinside.co.kr/2026/12/18/ad-zip-2026-december-week-2/",
+  "https://www.apnews.kr/news/articleView.html?idxno=3054175",
+  "https://view.asiae.co.kr/article/2026111708451123561",
+  "https://www.sentv.co.kr/article/view/sentv202612020054",
+  "https://www.asiatoday.co.kr/kn/view.php?key=20261221010008522",
+  "https://m.news.nate.com/view/20261225n01260"
  ],
  "desc": {
   "IW-HcDlYMRo": "What's taking up space in your mind?",
@@ -21172,7 +21269,17 @@
   "jH-gBqRVrT8": "시청해 주셔서 감사합니다! 이 채널에서는 게임 업계의 주요 이슈들을 심층 분석하는 장편 영상 에세이를 만나보실 수 있습니다. 스튜디오의 몰락과 기업의 탐욕부터 게",
   "Kw5q2uCBBX4": "",
   "ogdU9aCsne4": "FLOW – \"GO!!!\"",
-  "NshanVlkByI": "[현장 카메라]도심 점령한 까마귀떼…현상금 걸었다"
+  "NshanVlkByI": "[현장 카메라]도심 점령한 까마귀떼…현상금 걸었다",
+  "Mu3jCSsMdH4": "Email - tobeistodo5@gmail.com",
+  "1pT6-WzeCGs": "",
+  "ralj4o1jnhs": "Fotric Therm5 열화상 카메라를 구입하세요",
+  "i7jZQoVMGKo": "品川ヒロシ X",
+  "bFQRrPcjW9s": "전 세계를 무대로 한 편의 영화를 완성해가는 ‘지구마불 여행 필름 페스티벌’에 여러분을 초대합니다!",
+  "i5QYXW5HOfs": "",
+  "RYQh8lLLeOE": "00:00 [단독] \"와 이게 진짜 되네!\"‥'수임료 0원' AI가 변호사 격파 (2026.12.17/뉴스데스크/MBC)",
+  "TK8qmNxOpUU": "인공지능이 사람의 지시를 따르지 않고 행동하는 사례가 잇따라 보고되고 있습니다. 집단 결혼식을 위한 가상 세계를 스스로 만드는 등, 독자적인 행동에 나서는 건데요",
+  "yvam-Fn3tBg": "",
+  "MVv51ccw07E": "한 육군 부대에서 장병들이 각종 가혹행위를 당했다며 선임 병사 6명을 고소했는데, 내용이 경악스럽습니다. 유사성행위를 강요하고, 죽은 파리를 먹으라 하는 등 피해"
  },
  "bnews": {
   "하나은행": {
@@ -21306,12 +21413,36 @@
    ]
   },
   "BMW": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
+     "date": "12.27",
+     "title": "BMW 올리버 집세 CEO, '2035년 화석연료차 금지 계획 재고해야'",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1GZlZlVlg2SU1mVUVJOERIUDNyMmVtTHI3R3BXajIwMTFHOW9pbEpDOWNUVFJXTUxoQjFvTkZqTjlURmd3ZmYwd3hwaU9USGtHbmFRYy02NWkzdkhYbEE?oc=5",
+     "src": "다나와 자동차"
+    },
+    {
      "date": "12.26",
-     "title": "BMW와 토요타, 올해 공동 개발한 스포츠카 선보인다",
-     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5MdGRSSmF4OWtYbWJQSkF0T2lMRjMxZkFLWXlKcXVTNThPNXNEWVZ3UmRfeERXbmdmRUR6Q2RuNV9uS01NV1JCclRGR0E5dVdPM3A3TGFQUTdMTEhtNUE?oc=5",
+     "title": "베일 벗은 5세대 신형 BMW X5, 파격적 디자인 변혁과 다재다능한 파워트레인",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRzdFZ0NnekpnM00tSFZLSnZwV2ptLVh2cmVSTVZUM0hnMHpaOTRyX1FQVXlvRnZObmoyWDFFUmlPNzRfclRNREZ0LXdDcko3WS1XaHBvSC11TFg1QTRXS2RTUUFZeDN3Wi1Vb2FDbWdvcy1rVDVyQk8zSTRSQUFjanpfYjM?oc=5",
+     "src": "다나와 자동차"
+    },
+    {
+     "date": "12.26",
+     "title": "[오토 차이나 2026] '이젠 차체가 디스플레이' BMW iX3, 전자잉크 보닛 첫 공개",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWjRGMmtrVzluNkd2aks3Q092WXVKNEk0N25vOGFGOVhKR1pBTVNmb1VfSERRX3hfSDh1c0xJeTZ5YnNwWC1hSnRnMzg4TmlWT2FpVElBVnNaemRVRjN0Y2xqRENPMUowa2JMUTE3X1V5cFZZSV9NTnFncUFTRUJxa3JOTjc?oc=5",
+     "src": "다나와 자동차"
+    },
+    {
+     "date": "12.26",
+     "title": "BMW 코리아, 이동통신 3사와 국내 최초의 차량용 eSIM 서비스 출시",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5CT2ZxZDdTWldScy1UVkZfUVhqeldtLUJwb3pvY3ByZGN2R0pYUmx2RnhKX3piS3RVWU42RjJyVkYtZ0tWWlBqc1Mzb0tidEtTbWVocFVNNFlKTWhRTnNja3hR?oc=5",
+     "src": "다나와 자동차"
+    },
+    {
+     "date": "12.26",
+     "title": "BMW 그룹 코리아, 아주자동차대학교 BMW 어프렌티스 전용 교육장 오픈식 진행",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YZGJMYlNZbnp4TlJBaGJZZDFTdzIyY3BxM3VKZ0VLektYbjh6TlAzb3ZLUjAwZXNobXRPZ09LQlRlM1dIeTFiT2JQWXVncTRqRnAybzB5bzNNLTBjUEE?oc=5",
      "src": "다나와 자동차"
     },
     {
@@ -21322,56 +21453,32 @@
     },
     {
      "date": "12.26",
+     "title": "'잔혹한 시승기' BMW 220i 액티브 투어러",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBTSGQxTFNKLWJyT0FXS3hGeDFFUjJaQU1JMUpJc01TRVlGNzdJOGVwVmlqd2hHM3RPclZZNEJ3UTlfOG9QWDlFWEhVWC1CaklOVDRsank3SmNaUFBta1E?oc=5",
+     "src": "다나와 자동차"
+    },
+    {
+     "date": "12.26",
+     "title": "BMW 코리아, 서원밸리CC와 업무 협약 체결 및 국내 유일 LPGA 개최지 확정",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hOWg1RGFJT0pwZHlaX2dvMmtuMU9oRW1BcHpXT1dacWd5YkFoN0tPbDNJblFVVmowaU5fUk9Obnd3OE9DZWxHY3VLS1lFXzVrazB1RnFpSldNVkJfcFE?oc=5",
+     "src": "다나와 자동차"
+    },
+    {
+     "date": "12.26",
      "title": "BMW 코리아, M 퍼포먼스 파츠 앞세운 온라인 한정 에디션 5종 공개",
      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8zdk1MbXQ3OUhzUkNJUjVSMkRsMFFNRVQtN0YxVWhrVm9WSEtTZG5lTlIxbmE2bDQ5bE5zTWo3N0V3MTBIYnQ0T081UEQ?oc=5",
      "src": "다나와 자동차"
     },
     {
      "date": "12.26",
-     "title": "BMW, 중국 전용 iX5 롱휠베이스 공개 '1회 충전 1000km 이상'",
-     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE03TWNjZXprYTdXZzV6bWNYaTBDSHNrQlNEa0Y5UUNwWnh3SzB6WTlIbS1rZUdzd0xvUVlrMGhlazRPdjJLUEZObFBVNXppMzNTYXdEdmhvSnpVSU40WXc?oc=5",
-     "src": "다나와 자동차"
-    },
-    {
-     "date": "12.26",
-     "title": "BMW 그룹 코리아, 부산국제모터쇼에 i7과 2시리즈 액티브 투어러 국내 최초 공개",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9DNlNlcXJ6S2ViQ1ROdGhVLTMtMzd5UlBTWDd1NnVwSzJnMFJUclQ1X3V2bFJVY19oMXJTSXJpVU5YX01LSy1kTW14NG1UaGQ0YTlFcFdDWmszaU9jSEUyM2dR?oc=5",
-     "src": "다나와 자동차"
-    },
-    {
-     "date": "12.26",
-     "title": "BMW코리아, M850i 헤리티지 에디션 출시 'V8 쿠페 49대 한정 판매'",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA0bjdfNmdSZ2pmeWhIVl9WbU5XeFBKSTVWVFdkM0pyRDltLU5RR2R5VmFjSGNpem5rSmpwZHVDQTlMaVFRbFRKeDRRTXlhS3pyNkZsLXE3cURDU0F6Unh1LXJfYnZ5dXlscGJSZGRzbjk3WTlQYlFQam9ZeldzSnc?oc=5",
-     "src": "다나와 자동차"
-    },
-    {
-     "date": "12.26",
-     "title": "BMW 자유로 전시장 리테일 넥스트 콘셉트로 새 단장",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYTJsN3pWUjlmV2RvZVFNVV9SX1ZHUXQxWDNRZDVzc3FPcU1ESmFGMFlFUnFBejI1ODAyem1rQWI0SmJWdTBGbmtGZHpEZ2d5WnB3UjVDUjl3Z1oydFNDbFRWMEZ0R0FPTG5IR3dtdzBfYjFRQzlYMlBXNFprRmkxUg?oc=5",
-     "src": "다나와 자동차"
-    },
-    {
-     "date": "12.26",
-     "title": "BMW·MINI 전기차, 새로운 보조금 체계서 성능·안전성 인정받아 고보조금 확보",
-     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5VN2tUa2FGSU1zdjdaTm8tTW13azBmNy0yU1BWZnNOOXJCRWozWWxCa1h2ejVYd1c3c2NiS0VZTnB3azBGemZpcFBWT0dZVGVOZVpvWWFXTlNiTWR0SnQ4alNVU2ZvckxBbDV5NXBOU3hRaXY5?oc=5",
-     "src": "다나와 자동차"
-    },
-    {
-     "date": "12.26",
-     "title": "경산서 달리던 BMW 승용차에 불…차량 전소",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9uV29CckZZUnBmWXIzZXN4SFFpdnJyS3dSSUhqYzBQRVFod0xkZzU3YnBweVlsa3psUGZIZnhLYkJ6cE9YRFBxekQyc1JxM19ZakJWV1dsNFJnWmM0T1cyeFQ3ekh4RlJDVTZyRzdxcUoxMUxDTlHSAWZBVV95cUxPYmZGclFCTjNmZHJSY3FXS1ozcEVzWmlXNVh3QXpnQ3lvMzRoSE1YOTdmOTBodml6c0xURGdUQUdyQlFnOGFuTEZDZFI0amZSWEhydkkwelBaWWhjVlFObDAwVkx1Wnc?oc=5",
-     "src": "동아일보"
-    },
-    {
-     "date": "12.26",
-     "title": "BMW, 전동화 판매 독주...1분기 2913대 판매로 프리미엄 시장 압도",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTlU1SW04UUxPaDZrcG9zMmZZaGVvai1BVHVuN3FBQnR3WW1YbFZ5YUVCUFZtRG96ZGR0Y2NIQzk1OFR3Yk1oQ01uMmZvTm52TmtseTk1dE1iOUkyOVFSV25pY2I5dFpRakpjeF91cXkyalJUVk82LUdlaC10XzA4b2F2VWFfUTc3b2dBT3pNT1czVjR3NEtEeF9PaW9OYkZneTkzbl94VGlpUmhpMWhJSFpTbVlPeTdLS3diV0YyelJ1QQ?oc=5",
+     "title": "BMW 코리아, 'BMW 레이디스 챔피언십 2026'서 엑설런스 클럽 전용 프로그램 운영",
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1hUG5Leno2ZXIyN21Day1XN1lTWVZOSnBtaFNZcjc3NHVJNFF6ZkR3WEEyUUJiNXdOUkg4OU8yVEtfN25zR2NtSXNqZ3ZzRkd5SGs2RkFwZ0Q0X2N0eEE?oc=5",
      "src": "다나와 자동차"
     }
    ]
   },
   "코웨이": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.24",
@@ -21436,7 +21543,7 @@
    ]
   },
   "삼성생명": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.26",
@@ -21458,15 +21565,9 @@
     },
     {
      "date": "12.26",
-     "title": "여자농구 삼성생명, 신한은행 꺾고 공동 2위 도약",
-     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9YRVlHd1BTcVVnYUxlUmNyMXlrV3o1bVhNX2FtcGlIbDROT0FpQlNqR0E2MlY1TktnamFpVDBLYTNFYVpKb2RmaEhzV2h4NWlkUk9hMU5uYnRBV2tJb2RCOXRvNzJmdmM?oc=5",
-     "src": "연합뉴스TV"
-    },
-    {
-     "date": "12.26",
-     "title": "역전의 3점 그리고 끝난 징크스, 만원 관중이 함께한 삼성생명의 ‘해피 크리스마스’",
-     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBULTB6bUdkQVZjUmVPS0s2MDVTV0dKU0VvRElMWC1rZ0U1RlFFb3pGMWljVXNpM0QtMjlXd0dVVnV6VFRDN0ZNN2ZlRTZpMm1BcWNSYkktM2NuRFJxeUVPUU1JbHZGcEVGZmU0?oc=5",
-     "src": "루키"
+     "title": "‘신한은행만 만나면 펄펄’ 삼성생명, 상대 전적 4전 전승…매진된 성탄절 혈투 끝 공동 2위 도약",
+     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9WRGxmTUhyTnRzeW8yTm0yTUk1Sk4zaWxOU3NtOEhKemRZWTJjdmRVNjV0algtOTF2WHR3QjBjY2hBQ3hDZ01maTBSNFZxY1kxVDVwTEVNSHZBV3ROdjFkNmJjcVZNdw?oc=5",
+     "src": "파이트타임즈"
     },
     {
      "date": "12.26",
@@ -21494,6 +21595,12 @@
     },
     {
      "date": "12.25",
+     "title": "[WKBL] ′외곽포 압도′ 삼성생명, 신한은행 꺾고 ′공동 2위′…강유림·이해란 31점 합작",
+     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE94QWZDN3NYM0p1bmxqbmhQNTllRHNwQUNDT2MtWVp2X3B2cmRCYUdWZUZ2cEViU3ZYQkdYaVhVNlFvcndxVlRhNVJDcDRlQzNmb2Z6X3hGUWhTZjdCUjZNMXA4ZlJ3WEdoUnFJ0gFrQVVfeXFMT3hBZkM3c1gzSnVubGpuaFA1OWVEc3BBQ0NPYy1ZWnZfcHZyZEJhR1ZlRnZwRWJTdlhCR1hpWFU2UW9yd3FWVGE1UkNwNGVDM2ZvZnpfeEZRaFNmN0JSNk0xcDhmUndYR2hScUk?oc=5",
+     "src": "SWTV"
+    },
+    {
+     "date": "12.25",
      "title": "삼성생명 상대 12연패에 빠진 최윤아 감독 “다음 경기에서 반드시 끊겠다”",
      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5zUVlzZ1NxTm5yUkhCNG41TFkzeDB4T3Q0b01sRU1VTVFVRDFNaUdQTDBzYnNGNWpTWURYdTNoWjZlNW52RGRkeVR5MU9HUmNoTUJqVDlTTlh2bnJ2anNlWURkcTFWX2tfUDVB?oc=5",
      "src": "루키"
@@ -21501,7 +21608,7 @@
    ]
   },
   "한화생명": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.26",
@@ -21566,7 +21673,7 @@
    ]
   },
   "교보생명": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.26",
@@ -21631,7 +21738,7 @@
    ]
   },
   "삼성화재": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.25",
@@ -21659,21 +21766,9 @@
     },
     {
      "date": "12.24",
-     "title": "추억의 대우자동차 한자리에… 3월 7일 삼성화재 모빌리티뮤지엄서 '카밋' 개최",
-     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRFhiX0h2LXQwTnFaQnJpYWNJc1dXcWc4QmJ3ZjdkSE4tRHMyWFRDb1MwcjRWdXoxdmtSU2tVNEFKTkgzT21hWGlwQXZXSWJtcEx6TzEydHZuajRIcGhzZHhaQ3VfVEJHVmprNmhUS2JQVzhlT19aRGUyUm1ndHNIRzZhNUxJZC1PVnh4VkhnRjZ3aUpmay04a3dJNU5GY0NIVEo5MldSQTNGVEZMcEc1RS1XbW1CNUI3NUhkbzB4aldfRVI2S3ZPemh1LUd1dmZaaDRidEZrQ1dRUHAtMWphZ0FlSjE?oc=5",
-     "src": "다나와 자동차"
-    },
-    {
-     "date": "12.24",
      "title": "[집중 해부] ‘민원이 단초’...회사도, 금융당국도 몰랐던 삼성화재 '보험 사기자’ 둔갑",
      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBHeWNOUmp2TVVLMFc0RnhFWll2WWlhY2tKM1gtU0RLY0l6OGQ5cmpmRmhqSDdmdUpqZkNtLXhkYm1nblM4SUFaNGtQNWN1aWt0SzBDeVZYT3NqVU9QMlNsUER3WTFqZUtyY29ORQ?oc=5",
      "src": "한국증권신문"
-    },
-    {
-     "date": "12.24",
-     "title": "2026-27 V리그 130회 다시보기 : 남자부 KB손해보험 : 삼성화재",
-     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBsejUxMndKNUpSQThjRVFDcmJWOHRDalAtaDVYNEFlbXprZDJ2dTZLSE1ESTVJSDVrMElQODNGcWJkS3lGc0dCeFk0YWNPVFN1Y2VtVUlxZzc3bUl4Z0Y0SW5GMlp0UEZ1UWFoaUlsaVpCV3c?oc=5",
-     "src": "programs.sbs.co.kr"
     },
     {
      "date": "12.23",
@@ -21692,11 +21787,23 @@
      "title": "삼성화재·KB손보 등 금융사 8곳, 국민행복기금 초과회수금 462억원 기부",
      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Va3QzR18waUVkQTlNa0dBQzdNRFNKZnlGSUZZYVVrUG5LdXJyN2trNVYteXJMbk9icGhrWm9mWmZ6N3c2bkJYWFpBWXd1UGk2WW9CSkhtNW41SXo1MWhOUExDc3YwODc1WXBj0gFvQVVfeXFMTUJXTkZCYkZkUGQ1Y0ZDamtaSU00LU1sOXgwNTVCZjdaMkp6dkc0UmxtdTNhU202U240bm05Q2duWTJXSWM2UHJDcHBYUkItRmlXS1FfNVJlaklRZGFjSDVHSTRFNm41Ql9nY2o0bGJv?oc=5",
      "src": "한국보험신문"
+    },
+    {
+     "date": "12.22",
+     "title": "삼성화재, '시각장애인의 눈' 안내견학교 33년째 운영",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1TLXg2TVowenBWd2NvbnVxTGlHdi16LVhyTEhudS1NRG9nV2JKc21xbUhZdTRCbm1RUjJ0T2pnTllqM2tRREJwakV1enkyc2xiYjFIaG1XM0M1dw?oc=5",
+     "src": "한국경제"
+    },
+    {
+     "date": "12.22",
+     "title": "삼성화재, 간·폐·신장질환 담보 배타적사용권 기념 ‘고객 감사제’ 실시",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE92ZjRiVTVIMGh5RTR6TjJGd0pDUzEwZ3NwQzFCc1N5eVBmOG1pbXlwZzNEWGxEbnNHUUhRZlVjaXBBN0JTS1pFNTlNVnc0T215MEh2czRkQ1JwNWlrS2ZOOG5LclFsc3RH0gFsQVVfeXFMUDhXUFhfanl0NFdGX2dGaEktczN3LXZpX05rRm1vSkhsTmppSUtzUG04cmN0TWxwT0wxeWNheXp1am1iN1N5OW1tbXI2VFB3Q09hbjdxdmFscGVDNXByS3pPSHd1cEpEa1FQTlJV?oc=5",
+     "src": "AP신문"
     }
    ]
   },
   "DB손해보험": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.24",
@@ -21761,14 +21868,8 @@
    ]
   },
   "현대해상": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
-    {
-     "date": "12.26",
-     "title": "삼성생명·현대해상, 보험업법 위반으로 금융당국 제재",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA3T0I2TjBGUURXVU1wcnNLSTY2SkxGamswS2hubHRMZVlBMHFGZVJWSU4wYUpIT3gtNjF2eGdoZ0FsYVg2UFp2OEgyb1duT0dKaC1pRjlwckpMdzBTTXRBMjFmVUFtdGlz?oc=5",
-     "src": "보험매일"
-    },
     {
      "date": "12.26",
      "title": "금호아시아나 사옥 ‘콘코디언빌딩’, 현대해상이 품는다",
@@ -21822,11 +21923,17 @@
      "title": "[오늘의 보험] 삼성화재·ABL생명·현대해상",
      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1SVXhoRGhGRjZiSkJSX0ZxR1F5NUFtaUNkRTItZHhSTXlRM0VDMWFYRlJXN2lPSWVuek9pdVdyaVQwZ3VaMTJ0Q0MzR3A3UmNGeC1XeDBjOHdlVW5udTFtZTlacmo2dl8xUFFYVC1QUWFxVG1NTlE?oc=5",
      "src": "파이낸셜리뷰"
+    },
+    {
+     "date": "12.21",
+     "title": "현대해상, 준비금 절반 줄면 연말 배당 가능-신한證",
+     "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE56eGoyNmpNODFCTHpub3NCMG5BbHk4bm5BNlg4bTZJX25na1N2RDRLeEljOGtlTFViVlFIM1o0OWdmUzJndC15ekVtWW96RmJCQW95YUVfV3NmNzg4M1V4T0kza08tdw?oc=5",
+     "src": "PRESS9"
     }
    ]
   },
   "KB손해보험": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.26",
@@ -21873,7 +21980,7 @@
     {
      "date": "12.25",
      "title": "KB손해보험 아히, 시즌 2호 트리플크리운 달성...개인 통산 3호 기록",
-     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1oYzByS1R6eEEybmRaNG1EdDduWW01OGNHYjk0aVVHaTNqbnNzcW1kLWtaUWlfSG1kelg5eVc4VTR3OWN2UlZ2UmI2dzFoQUoyY1Uyc2Exc0FmQlJkRVJNTGxraVBDNnZ1ZUdYRTF4YjdwLWPSAXZBVV95cUxPMDRaMVJIYmh1T2FEcHZwVDdyb2prYjZKV1BoWUQ0dTNHMThWOXYtYkJUMFNVOTZia194QWFqUjRGS0xkVjNURzZSM2FBWTl5MVAyeS1hS2lpeVk5d0oxZXhnMU8xZzZCQmkydXdpbEdneFlJVnZ3?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1iLUZOSER3ZlZqbGJGX3AzRWFrRDNpODFISDlwRWxaU1U2X3gzYS0xcnVuMnNDY1FwUVVGX1puLVc1RlBJWm5qdHp5SXA4ZmRLUkJBaEVMZVVueXBNaXNjemhEemZkWE9fYV9XS0xKTTRaU1XSAXZBVV95cUxPaERudnRBenBfNU45bVktYzJZaGFFY09Rc0EtNUtaNXpQLWRYaUVKZGpfUUVpSU9CRG5hMmlwZVFjc2htMzV3QmNOSTZrZDVmUW9iMjhOVEl5UHFKbHBTcGE4b3R4WEctRUhjT3hEazZJcTItSG5R?oc=5",
      "src": "발리볼코리아닷컴"
     },
     {
@@ -21891,7 +21998,7 @@
    ]
   },
   "메리츠화재": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.21",
@@ -21932,7 +22039,7 @@
    ]
   },
   "라이나생명": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.22",
@@ -21985,7 +22092,7 @@
    ]
   },
   "파리바게뜨": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.26",
@@ -22050,7 +22157,7 @@
    ]
   },
   "CJ푸드빌": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.25",
@@ -22115,8 +22222,14 @@
    ]
   },
   "신세계": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
+    {
+     "date": "12.26",
+     "title": "신세계푸드 호텔컬렉션 소고기미역국, 450g, 10개",
+     "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTFBveFZsSzI1TnAzd21oZy1ZY1ZZOUZWNC1ndGRYOTRVY3VZenVjTjJRYmZuQmF4a2tkZnRJSTJUWHQ?oc=5",
+     "src": "toss.im"
+    },
     {
      "date": "12.26",
      "title": "신세계百, 부산서 ‘신인감독 김연경2’ 팝업 선봬",
@@ -22170,17 +22283,11 @@
      "title": "'연락처 요구·신체 접촉 안됩니다'…신세계 VIP라운지 직원 보호 강화",
      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1zelhNNFJqTkRpQlFIRUVtRTlOTWlZMVB3TWFLZ3dzVjZ1V0h6NzFrUmFkaHBTYThMbThNNjRXeS1tcHJ1cjNCZjllaE5YZHprekpkR29jMjNOakNPQ0FBUFpZMGZreWpTRy130gFwQVVfeXFMTy1WVXdUSmU3SFBJaEUzQ3gtZUNwNlpfU2VJQkQ4QXg3TEhsNFJESDNSSExPcmRRSjZzanYtU1RnME0ycWFGNTVoMXFUQVJQMVdJdjRDeEpWaXd3OFFHd2M4Q3FUTlJkeXdXS0ktNG5fTw?oc=5",
      "src": "머니투데이"
-    },
-    {
-     "date": "12.24",
-     "title": "신세계百 센텀시티점, 앤더슨벨 팝업…부산 브랜드와 협업 - 보도자료 | 기사",
-     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55Q0hxUXdnMlhRTjVjUWs1TDNuZVZTNkFLS3JpQzA2THJQemUzXzFZaHlBUER6Wlh2czhqYU1abWMxTGRsUEhXakZCX2JhTGl1eHRzOHNKTjlIcXVsX2Zr?oc=5",
-     "src": "더팩트"
     }
    ]
   },
   "이마트": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.25",
@@ -22238,14 +22345,14 @@
     },
     {
      "date": "12.23",
-     "title": "이마트, 창립 33주년 2차 행사...연말 홈파티·선물 수요 공략",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAyRDVOd2w5MmNrOWJrOUlZV2N0OElXQzVCTTNnd3Q4Sng5TDJhTjBVS3lTX013azJyTlJSM3FrVVUzZjBEN1otUFc0dTYyeW1WX2tpeFZ3Mk5BQ3NYR1FmTTc2amI3YnFYUlE?oc=5",
-     "src": "월요신문"
+     "title": "주총 목표 초과 달성한 이마트…신세계도 성장률 '합격점'",
+     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB2UWljWXRNRFpIdml6eFZBMlVBNDRKVmpQTHNhNjdDQXNKd3EtS09ual9TOUFxS0ZCUk9tOGZ1OFg5bnYxTTNRY2tqWmJFSnpS?oc=5",
+     "src": "톱데일리"
     }
    ]
   },
   "롯데백화점": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.26",
@@ -22310,7 +22417,7 @@
    ]
   },
   "현대백화점": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.26",
@@ -22375,7 +22482,7 @@
    ]
   },
   "배스킨라빈스": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.25",
@@ -22440,7 +22547,7 @@
    ]
   },
   "던킨": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.26",
@@ -22505,7 +22612,7 @@
    ]
   },
   "GS25": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.25",
@@ -22570,7 +22677,7 @@
    ]
   },
   "CU": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.26",
@@ -24059,7 +24166,7 @@
    ]
   },
   "토스": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.24",
@@ -24555,7 +24662,7 @@
    ]
   },
   "아모레퍼시픽": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.26",
@@ -24750,7 +24857,7 @@
    ]
   },
   "KB국민은행": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.25",
@@ -26167,7 +26274,7 @@
    ]
   },
   "로보락": {
-   "at": "2026-12-27T00:55+09:00",
+   "at": "2026-12-27T02:25+09:00",
    "items": [
     {
      "date": "12.24",
@@ -27549,10 +27656,6 @@
    "i": "",
    "d": ""
   },
-  "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8zdk1MbXQ3OUhzUkNJUjVSMkRsMFFNRVQtN0YxVWhrVm9WSEtTZG5lTlIxbmE2bDQ5bE5zTWo3N0V3MTBIYnQ0T081UEQ?oc=5": {
-   "i": "",
-   "d": ""
-  },
   "https://news.google.com/rss/articles/CBMia0FVX3lxTE5nVW0yNlVDaWgtMHFBMWxWVXY0anhJSjYyem9scFhKc2Z5aWJKSFkyNUtLYnN5eWxGSlVhN19fZ2wzX0U2WFFYZk1EV01RUEEwSGt5TnB4UXlPbmkxc0xHTUtEZ0RKSHlhODQ00gFvQVVfeXFMTWJYWnBYTHhZdWZCOUR2ZHBmYkVVTnY2R01DcGRadTBFN0lQa28yWlVucGpoYnFUZUs4STN3T3JWTnd6MkhNZ1VRWkVEQ2RUdDU1XzNBT0ZfVjE0V1hCa0tJUUJfSTJ2Qm85R0NXdTh3?oc=5": {
    "i": "",
    "d": ""
@@ -27666,10 +27769,6 @@
    "d": ""
   },
   "https://news.google.com/rss/articles/CBMiVkFVX3lxTE80SWJlalYwRUROQS1BX1k1eHJIRUdXeUhrX3V0YzQ5STFnQnkwbDQ1Q0RseGlVWkVTMXhfVkdqa1hySUQ3b0xua0NoTXRPN2wwZ00wMWhB?oc=5": {
-   "i": "",
-   "d": ""
-  },
-  "https://news.google.com/rss/articles/CBMic0FVX3lxTE5hc1l5VkN1cVpBUWg3Y2JqVTQ5eDktcUhWYm9JQWtRMlN4dU9WaU44T2ZkT3pnbEVOb0ViWVhhSjFaT3N0ZU1lMEdLa1psaFNKOE03TldJNDlHTlZiTE9MWGQyOGh1c2pWVS1IQjRFbUt2Zjg?oc=5": {
    "i": "",
    "d": ""
   },
@@ -27817,19 +27916,7 @@
    "i": "",
    "d": ""
   },
-  "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5MdGRSSmF4OWtYbWJQSkF0T2lMRjMxZkFLWXlKcXVTNThPNXNEWVZ3UmRfeERXbmdmRUR6Q2RuNV9uS01NV1JCclRGR0E5dVdPM3A3TGFQUTdMTEhtNUE?oc=5": {
-   "i": "",
-   "d": ""
-  },
-  "https://news.google.com/rss/articles/CBMiXkFVX3lxTE03TWNjZXprYTdXZzV6bWNYaTBDSHNrQlNEa0Y5UUNwWnh3SzB6WTlIbS1rZUdzd0xvUVlrMGhlazRPdjJLUEZObFBVNXppMzNTYXdEdmhvSnpVSU40WXc?oc=5": {
-   "i": "",
-   "d": ""
-  },
   "https://news.google.com/rss/articles/CBMiS0FVX3lxTE0wb2lSZ2FNZVh6aUNnOGZGZDljRk1xaXJpWFkxcy15SlhiSngxc2JRZGN1TGVfVWZoaGVHV1NJVGYtMWt2UHpDNEhPYw?oc=5": {
-   "i": "",
-   "d": ""
-  },
-  "https://news.google.com/rss/articles/CBMibkFVX3lxTE8zTEVpX2NMVGRqNGp4YXFfNG9jbG10NFZ0U3hTZUk5ZU1hMUNBRkgyYXQ5WUJHeFZiV0tIZ1NPVEVwZk1zenVSN21xTjVHUnhza1ZoRzdTUno3SjdRWkxwY2I2VFllQ05USFpiTktB0gFyQVVfeXFMT1NwOFhCQkNWMmZTWEtuRGQ0TmIxYWk4ZUlxQ3o5LVMxV214YUk3aE4tbGlMdFFBLVQ5ZS0zTV9hMTVVRjRhTGtGRzgyU21oR2UzLUd0MWFIcnRqWFo2LW5kRFF4cGc0V3k3RUUya3FoSF9B?oc=5": {
    "i": "",
    "d": ""
   },
@@ -27950,6 +28037,34 @@
    "d": ""
   },
   "https://news.google.com/rss/articles/CBMickFVX3lxTE02TnY2YWY2Yi05czl4X2hIUXc2c29FMEVFZGJKTDg0aVQxV3JTc2o3U0FjWTNfT0lRZl9FcC1KUEstbEJ3SXpWR1VhaHpjejhTUzZtdlhfd19GOFhwUFJYUThfVmtWc3J5cFU0cVo1QjdBUQ?oc=5": {
+   "i": "",
+   "d": ""
+  },
+  "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1GZlZlVlg2SU1mVUVJOERIUDNyMmVtTHI3R3BXajIwMTFHOW9pbEpDOWNUVFJXTUxoQjFvTkZqTjlURmd3ZmYwd3hwaU9USGtHbmFRYy02NWkzdkhYbEE?oc=5": {
+   "i": "",
+   "d": ""
+  },
+  "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRzdFZ0NnekpnM00tSFZLSnZwV2ptLVh2cmVSTVZUM0hnMHpaOTRyX1FQVXlvRnZObmoyWDFFUmlPNzRfclRNREZ0LXdDcko3WS1XaHBvSC11TFg1QTRXS2RTUUFZeDN3Wi1Vb2FDbWdvcy1rVDVyQk8zSTRSQUFjanpfYjM?oc=5": {
+   "i": "",
+   "d": ""
+  },
+  "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWjRGMmtrVzluNkd2aks3Q092WXVKNEk0N25vOGFGOVhKR1pBTVNmb1VfSERRX3hfSDh1c0xJeTZ5YnNwWC1hSnRnMzg4TmlWT2FpVElBVnNaemRVRjN0Y2xqRENPMUowa2JMUTE3X1V5cFZZSV9NTnFncUFTRUJxa3JOTjc?oc=5": {
+   "i": "",
+   "d": ""
+  },
+  "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5CT2ZxZDdTWldScy1UVkZfUVhqeldtLUJwb3pvY3ByZGN2R0pYUmx2RnhKX3piS3RVWU42RjJyVkYtZ0tWWlBqc1Mzb0tidEtTbWVocFVNNFlKTWhRTnNja3hR?oc=5": {
+   "i": "",
+   "d": ""
+  },
+  "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9WRGxmTUhyTnRzeW8yTm0yTUk1Sk4zaWxOU3NtOEhKemRZWTJjdmRVNjV0algtOTF2WHR3QjBjY2hBQ3hDZ01maTBSNFZxY1kxVDVwTEVNSHZBV3ROdjFkNmJjcVZNdw?oc=5": {
+   "i": "",
+   "d": ""
+  },
+  "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5XV3Frb1JJNzVMOVBnLVgyMmxGU2RUM19kMFVEc25TUXZ1cGlnMzVDcG9scEh4aFJXOTZUWHFxNTFuZ3ZHUGZDejRNSEhzYmhtOFg3U1RrV2dJcTZWcTlwOVVRLXhTZw?oc=5": {
+   "i": "",
+   "d": ""
+  },
+  "https://news.google.com/rss/articles/CBMiQEFVX3lxTFBveFZsSzI1TnAzd21oZy1ZY1ZZOUZWNC1ndGRYOTRVY3VZenVjTjJRYmZuQmF4a2tkZnRJSTJUWHQ?oc=5": {
    "i": "",
    "d": ""
   }
