@@ -3,7 +3,7 @@
 로그인이나 키 없이, 유튜브 사이트가 스스로 쓰는 공개 응답만 읽는다(fetch_views.py·fill_desc.py 와 같은 방식).
 영상 파일은 받지 않는다. 광고 장면은 유튜브가 공개하는 썸네일(대표컷 + 25·50·75% 지점 장면)만 쓴다.
 """
-import io, json, re, urllib.parse, urllib.request
+import io, json, os, re, urllib.error, urllib.parse, urllib.request
 
 HDR = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128 Safari/537.36",
        "Accept-Language": "ko-KR,ko;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI", "Content-Type": "application/json"}
@@ -137,12 +137,38 @@ def parse_comments(j):
     return out
 
 
+def api_comments(vid, key, limit):
+    """유튜브 공식 Data API v3 commentThreads (1회 1유닛, 하루 무료 한도 10,000유닛)."""
+    q = urllib.parse.urlencode({"part": "snippet", "videoId": vid, "order": "relevance", "maxResults": min(100, limit), "textFormat": "plainText", "key": key})
+    try:
+        with urllib.request.urlopen("https://www.googleapis.com/youtube/v3/commentThreads?" + q, timeout=12) as r:
+            j = json.loads(r.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        m = re.search(r'"reason":\s*"(\w+)"', body)
+        why = m.group(1) if m else str(e.code)
+        return [], "off" if why == "commentsDisabled" else "err:api " + why
+    except Exception as e:
+        return [], "err:api " + type(e).__name__      # 주소에 키가 들어 있으니 오류 원문은 남기지 않는다
+    out = []
+    for it in j.get("items") or []:
+        c = ((it.get("snippet") or {}).get("topLevelComment") or {}).get("snippet") or {}
+        out.append({"t": c.get("textOriginal") or c.get("textDisplay") or "", "likes": int(c.get("likeCount") or 0), "ago": (c.get("publishedAt") or "")[:10],
+                    "creator": ((c.get("authorChannelId") or {}).get("value") == c.get("channelId")) if c.get("channelId") else False,
+                    "replies": int((it.get("snippet") or {}).get("totalReplyCount") or 0)})
+    return out, "ok" if out else "empty"
+
+
 def comments(vid, limit=40):
-    """영상의 인기 댓글(기본 정렬). → (목록, 상태) 상태: ok · off(댓글 닫힘) · no-token · empty · err:…"""
+    """영상의 인기 댓글. → (목록, 상태) 상태: ok · off(댓글 닫힘) · no-token · empty · blocked · err:…
+    저장소 비밀값 YT_API_KEY(유튜브 공식 Data API 키)가 있으면 공식 API로 읽는다. 없으면 공개 응답을 한 번 시도하고, 거부되면 그만둔다."""
+    key = os.environ.get("YT_API_KEY")
+    if key:
+        return api_comments(vid, key, limit)
     try:
         j = post("next", {"videoId": vid})
     except Exception as e:
-        return [], "err:" + str(e)[:80]
+        return [], "blocked" if "403" in str(e) or "429" in str(e) else "err:" + str(e)[:80]
     toks = []
     for sec in walk(j, "itemSectionRenderer", []):
         if "comment" in str(sec.get("sectionIdentifier") or "") or "comment" in str(sec.get("targetId") or ""):

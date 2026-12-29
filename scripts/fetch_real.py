@@ -608,7 +608,7 @@ def collect_reacts(D, live):
     out, changed = {}, False
     for vid, m in want.items():
         old = pool.get(vid)
-        fresh = old and old.get("at") and (now - datetime.fromisoformat(old["at"])).total_seconds() < (3 * 3600 if old.get("items") else 1800)
+        fresh = old and old.get("at") and (now - datetime.fromisoformat(old["at"])).total_seconds() < (3 * 3600 if old.get("items") or (old.get("status") in ("blocked", "off") and not (os.environ.get("YT_API_KEY") and old["status"] == "blocked")) else 1800)
         if fresh or left() < 40:
             if old:
                 out[vid] = old
