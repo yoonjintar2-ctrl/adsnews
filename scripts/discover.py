@@ -57,11 +57,15 @@ def channel_of(vid):
     return _OE[vid]
 
 
+# 이름이 흔한 말이라 남의 채널 이름에도 자주 쓰이는 브랜드('시골집은 여기어때'·'정치야놀자'): 이름에 공식·코리아 같은 꼬리말만 붙은 채널만 인정
+PHRASE = {"여기어때", "야놀자", "당근", "토스", "컬리", "동원", "기아", "오리온"}
+
+
 def brand_of(ch, verified=False, strict=True):
     """이 채널이 어느 광고주의 공식 채널인가. 이름만 겹치는 채널(촌집 여기어때·경제야놀자·kt 롤스터)은 None."""
     for b, alias in BRANDS.items():
         names = {yt.norm(x) for x in [b] + alias if len(yt.norm(x)) >= 2}
-        if yt.is_official(ch, names, verified, strict=strict):
+        if yt.is_official(ch, names, verified and b not in PHRASE, strict=strict or b in PHRASE):
             return b
     return None
 
@@ -154,7 +158,7 @@ def recheck(M, items, cur):
             if pool is items and x.get("kind") != "ad":
                 continue
             b = x["ch"] if x.get("ch") in BRANDS else None
-            if not is_ad(x.get("t") or "", x.get("cn") or x.get("ch") or "", b):
+            if not is_ad(x.get("t") or "", x.get("cn") or x.get("ch") or "", b) or (b in PHRASE and x.get("cn") and brand_of(x["cn"]) != b):
                 del pool[k]
     todo = sorted({k: 1 for p in (M, items) for k, x in p.items()
                    if not x.get("cn") and x.get("ch") in BRANDS and (p is M or x.get("kind") == "ad")}, key=lambda k: -cur.get(k, 0))
