@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>if(/[?&]lay=b/.test(location.search))document.documentElement.classList.add("lay-b")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -1472,6 +1473,56 @@ body:not(.r4-ok) .np-row4 .r4{max-height:26rem;overflow:hidden}
 .lu-s{margin:8px 0 0;font-size:.72rem;color:var(--faint)}
 .lu-s a{color:inherit}
 @media (max-width:620px){.lunch{grid-template-columns:1fr}.lu-t h3{font-size:1.45rem}}
+
+/* ===== v42 (12/30) 지면 정리 ===== */
+@media (min-width:981px){
+  .lead-b.edflow{display:grid;column-gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"txt pic" "txt by"}
+  .lead-b.edflow::after{display:none}
+  .lead-b.edflow .toon{grid-area:pic;float:none;width:100%!important;margin:0;position:static}
+  .lead-b.edflow>.dek{grid-area:txt;columns:2;column-gap:22px;column-rule:1px solid var(--rule-soft);margin:0!important;text-align:justify;text-indent:1em}
+  .lead-b.edflow>.rep{grid-area:by;align-self:end;margin-top:12px}
+}
+@media (min-width:1181px){.a-staff .staff-g{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.st-ai b{white-space:nowrap;flex:none}
+.fol-tip{margin:2px 0 8px;font-size:.8rem;line-height:1.55;color:var(--muted)}
+/* 밈: 빈 상자 대신 유행어를 큰 글자로 */
+.mm-phr{background:var(--ink);color:var(--paper);border:0;min-height:0;padding:34px 18px 20px}
+.mm-phr::before{background:none;color:var(--paper);opacity:.75;left:18px;top:12px;padding:0}
+.mm-phr p{margin:0;font-size:1.9rem;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.mm-phr p::before,.mm-phr p::after{color:#e2574c}
+@media (min-width:981px){
+  html:not(.lay-b) .mm:has(>.mm-phr:first-child):not(:has(.mm-v,.mm-pic)){display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);column-gap:18px;grid-auto-rows:min-content}
+  html:not(.lay-b) .mm:has(>.mm-phr:first-child):not(:has(.mm-v,.mm-pic))>*{grid-column:2}
+  html:not(.lay-b) .mm:has(>.mm-phr:first-child):not(:has(.mm-v,.mm-pic))>.mm-phr{grid-column:1;grid-row:1/span 9;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+  .mm-h{margin-top:0}.mm-hd .cplink{margin-top:0}
+}
+/* 점심 */
+@media (min-width:981px){
+  .lunch{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:26px}
+  .lunch.has-past{grid-template-columns:minmax(0,440px) minmax(0,1fr) 210px}
+  .lu-ph img{aspect-ratio:3/2}
+  .lu-t h3{font-size:2.3rem;margin:4px 0 6px}.lu-h{font-size:1.12rem;margin-bottom:10px}.lu-b{font-size:1.02rem;line-height:1.9}
+}
+.lu-past{border-left:1px solid var(--rule);padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.lu-past>b{font-size:.82rem}
+.lu-past a{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;color:inherit;text-decoration:none;font-weight:700;font-size:.9rem}
+.lu-past img{width:76px;height:54px;object-fit:cover;border:1px solid var(--ink);display:block}
+.lu-past i{display:block;font-style:normal;font-weight:400;font-size:.72rem;color:var(--faint)}
+@media (max-width:980px){.lu-past{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule);padding:10px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lu-past>b{grid-column:1/-1}.lu-past a{grid-template-columns:1fr;gap:4px;font-size:.8rem}.lu-past img{width:100%;height:auto;aspect-ratio:4/3}}
+/* 시안 B: 큰 사진 1면형 */
+@media (min-width:981px){
+  .lay-b .lead #bh,.lay-b .a-brief .lead h2{font-size:2.6rem;line-height:1.2}
+  .lay-b .lead-b.edflow{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "txt" "by";row-gap:14px}
+  .lay-b .lead-b.edflow .toon-im img,.lay-b .lead-b.edflow .toon-im video{aspect-ratio:2.2/1;object-fit:cover;object-position:50% 35%;width:100%;height:auto}
+  .lay-b .lead-b.edflow>.dek{columns:3}
+  .lay-b .lead-b.edflow>.rep{margin-top:0}
+  .lay-b .mm-g{grid-template-columns:1fr 1fr}
+  .lay-b .mm-phr{padding:44px 24px 26px}.lay-b .mm-phr p{font-size:2.5rem}
+  .lay-b .mm-hd{margin-top:12px}
+  .lay-b .lunch.has-past{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .lay-b .lu-ph img{aspect-ratio:16/8.2}
+  .lay-b .lu-past{grid-column:1/-1;flex-direction:row;border-left:0;border-top:1px solid var(--rule);padding:12px 0 0;align-items:center;gap:22px}
+}
 </style>
 
 <meta name="description" content="광고 뉴스·마케팅 뉴스를 매일 아침 한 장에. 오늘의 광고 캠페인 분석, 신규 광고·광고 모델 소식, 마케팅 트렌드, 월별 마케팅 캘린더, 광고 용어 사전까지 — 노른자만 골라 떠먹여 드리는 광고인의 신문.">
@@ -1684,7 +1735,9 @@ function renderLunch(D){var L=D.lunch,el=document.getElementById('lunch'),sec=do
   var e=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var pic=L.img?'<figure class="lu-ph"><img src="'+e(L.img)+'" alt="'+e(L.food)+'"><figcaption>사진 '+(L.creditUrl?'<a href="'+e(L.creditUrl)+'" target="_blank" rel="noopener">'+e(L.credit||'출처')+'</a>':e(L.credit||''))+'</figcaption></figure>':'<figure class="lu-ph lu-noimg"><span>'+e(L.food)+'</span></figure>';
   el.innerHTML=pic+'<div class="lu-t"><p class="lu-k">'+e(L.kind||'오늘의 한 그릇')+'</p><h3>'+e(L.food)+'</h3>'+(L.title?'<p class="lu-h">'+e(L.title)+'</p>':'')+'<p class="lu-b">'+e(L.story)+'</p>'+((L.sources||[]).length?'<p class="lu-s">'+L.sources.slice(0,3).map(function(x){return '<a href="'+e(x.url)+'" target="_blank" rel="noopener">'+e(x.t)+' ↗</a>'}).join(' · ')+'</p>':'')+'</div>';
-  sec.hidden=false;}
+  sec.hidden=false;
+  if(!window.__ED)fetch('img/lunch/used.json').then(function(r){return r.json()}).then(function(U){var P=(U||[]).filter(function(x){return x.date<L.date&&x.food!==L.food}).slice(-4).reverse();if(P.length<3)return;
+    el.insertAdjacentHTML('beforeend','<div class="lu-past"><b>지난 점심</b>'+P.map(function(x){return '<a href="?d='+e(x.date)+'#a-lunch"><img src="img/lunch/'+e(x.date)+'.jpg" alt="" loading="lazy" onerror="this.remove()"><span><i>'+(+x.date.slice(5,7))+'.'+(+x.date.slice(8))+'</i>'+e(x.food)+'</span></a>'}).join('')+'</div>');el.classList.add('has-past')}).catch(function(){});}
 function boot(D){ try{renderLunch(D)}catch(e){} setTimeout(function(){try{window.__vidUp&&window.__vidUp(D)}catch(e){}},0);
   window.AD_DATA=D;
   var $ = function(id){return document.getElementById(id)};
@@ -1836,6 +1889,9 @@ function boot(D){ try{renderLunch(D)}catch(e){} setTimeout(function(){try{window
     var wide=window.innerWidth>980 && toon && !toon.hidden;
     lb.classList.toggle('split',!!wide);
     if(!wide){ bl.hidden=false; bl.innerHTML=esc(edText); var r=lb.querySelector('.rep'); if(!r) lb.insertAdjacentHTML('beforeend',bylineHtml); return; }
+    // 12/30: 글은 CSS 단으로 흘리고 사진·서명은 정해진 자리에 둔다(마지막 한 줄이 사진 밑에 떨어지던 문제)
+    lb.classList.remove('split'); lb.classList.add('edflow'); toon.style.width='';
+    bl.hidden=false; bl.innerHTML=esc(edText); if(!lb.querySelector(':scope > .rep')) lb.insertAdjacentHTML('beforeend',bylineHtml); return;
     var r0=lb.querySelector(':scope > .rep'); if(r0) r0.remove();
     bl.hidden=true;
     var G=22, W=lb.clientWidth, N=W>=860?4:3, K=2, B=N-K, cw=(W-(N-1)*G)/N;
@@ -2300,9 +2356,13 @@ function boot(D){ try{renderLunch(D)}catch(e){} setTimeout(function(){try{window
     return out.filter(function(x){if(seen[x.title])return false;seen[x.title]=1;return true});
   }
   var folTab=lsGet('adradar-foltab','*');
+  function folPick(){var B=D.bnews||{},K=/광고|캠페인|모델|마케팅|팝업|콜라보|협업|굿즈|브랜드|앰버서더|출시|공개|이벤트/;
+    var L=Object.keys(B).map(function(b){var it=(B[b].items||[]).filter(function(x){return K.test(x.title)});return {b:b,n:it.length,x:it[0]}}).filter(function(o){return o.x});
+    L.sort(function(a,b){return String(a.x.date)<String(b.x.date)?1:String(a.x.date)>String(b.x.date)?-1:b.n-a.n});
+    var seen={};return L.filter(function(o){if(seen[o.x.title])return false;seen[o.x.title]=1;return true}).slice(0,6).map(function(o){return card({url:o.x.url,title:o.x.title,kick:o.b,date:o.x.date,src:o.x.src,ph:o.b})}).join('')}
   function renderFol(){
     $('fcount').textContent = follows.length + '개';
-    if(!follows.length){$('fol').innerHTML='<div class="ftabs"><button type="button" class="fadd" aria-label="브랜드 추가" title="브랜드 추가">+ 브랜드 추가</button></div><p class="fb"><span class="empty">담당 광고주나 관심 브랜드를 추가하면 소식을 따로 모아드려요.</span></p>';fitAll();return;}
+    if(!follows.length){$('fol').innerHTML='<div class="ftabs"><button type="button" class="fadd" aria-label="브랜드 추가" title="브랜드 추가">+ 브랜드 추가</button></div><div class="fb fitems" id="fitems"><p class="fol-tip">브랜드를 추가하면 그 소식만 모아 드려요. 지금은 <b>오늘 새 소식이 많은 브랜드</b>예요.</p>'+folPick()+'</div>';fitAll();return;}
     if(folTab!=='*'&&!follows.some(function(f){return f.id===folTab}))folTab='*';
     var tabs='<div class="ftabs" role="tablist"><button type="button" role="tab" data-tab="*" aria-selected="'+(folTab==='*')+'">전체</button>'+
       follows.map(function(f){var on=f.id===folTab;return '<span class="ftab'+(on?' on':'')+'"><button type="button" role="tab" data-tab="'+esc(f.id)+'" aria-selected="'+on+'">'+esc(f.name)+'</button>'+(on?'<button type="button" class="fx" data-id="'+esc(f.id)+'" aria-label="'+esc(f.name)+' 팔로우 취소">×</button>':'')+'</span>'}).join('')+'<button type="button" class="fadd" aria-label="브랜드 추가" title="브랜드 추가">+</button></div>';
