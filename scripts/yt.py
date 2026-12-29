@@ -169,6 +169,11 @@ def comments(vid, limit=40):
         items = parse_comments(k)
         if items:
             return items[:limit], "ok"
+        msg = " ".join(dict.fromkeys(txt(m.get("text")) for m in walk(k, "messageRenderer", []) if m.get("text")))[:80]
+        if re.search(r"사용\s?중지|사용할 수 없|turned off|disabled", msg):
+            return [], "off"
+        # 왜 비었는지 남긴다: 안내 문구, 없으면 응답에 든 항목 이름
+        last = "empty:" + (msg or ",".join(sorted({x for x in re.findall(r'"(\w*[Cc]omment\w*)"', json.dumps(k))})[:8]) or "%d bytes" % len(json.dumps(k)))
     return [], last
 
 

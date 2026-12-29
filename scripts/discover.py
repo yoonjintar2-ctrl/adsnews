@@ -11,8 +11,11 @@ was published after 00:00 KST today, so its whole view count is today's.
 fetch_views.py then reads live view counts for these ids as well, and the
 page ranks everything by views gained today.
 """
-import json, re, time, urllib.request
+import json, os, re, sys, time, urllib.request
 from datetime import datetime, timezone, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import yt
 
 KST = timezone(timedelta(hours=9))
 HDR = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128 Safari/537.36",
@@ -54,16 +57,42 @@ def channel_of(vid):
     return _OE[vid]
 
 
-def brand_of(ch):
-    c = ch.lower()
-    if re.search(r"e스포츠|esports|e-sports|이글스|위즈|트윈스|라이온즈|자이언츠|랜더스|타이거즈|농구단|배구단|축구단|fc\b", c):
-        return None   # sports teams owned by the brand, not its ads
+def brand_of(ch, verified=False, strict=True):
+    """이 채널이 어느 광고주의 공식 채널인가. 이름만 겹치는 채널(촌집 여기어때·경제야놀자·kt 롤스터)은 None."""
     for b, alias in BRANDS.items():
-        if b.lower() in c or any(a in c for a in alias):
+        names = {yt.norm(x) for x in [b] + alias if len(yt.norm(x)) >= 2}
+        if yt.is_official(ch, names, verified, strict=strict):
             return b
     return None
+
+
 KIDS = re.compile(r"키즈|동요|유아|아기|어린이|핑크퐁|코코비|베베핀|뽀로로|타요|kids|nursery|baby", re.I)
-ADW = re.compile(r"TVCF|\bCF\b|\d+초\s?(광고|TVCF|CF)|광고\s?영상|캠페인\s?(영상|필름)|브랜드\s?필름|Brand ?Film", re.I)
+ADW = re.compile(r"TVCF|TV\s?CF|\d+\s?(초|s|sec)\s?(광고|CF|ver)?\b|광고\s?영상|캠페인\s?(영상|필름)|브랜드\s?필름|Brand ?Film|본편|(main|full)\s?(film|ver)|풀\s?버전", re.I)
+# 광고주 채널에 올라오지만 광고 영상은 아닌 것
+NOT_FILM = re.compile(r"리뷰|review|예고편|직캠|하이라이트|녹음|비하인드|메이킹|behind|making|인터뷰|\bep\.?\s?\d|\d+\s?[부화회]\b|관전|라이브|\blive\b|뉴스|전시장|"
+                      r"\bvs\b|승리|경기|브이로그|vlog|먹방|웨비나|세미나|강연|박사|교수|발표회|현장|스케치|sketch|사용법|설명서|튜토리얼|가격|옵션|쇼츠\s?모음|cf\s?촬영|촬영\s?현장", re.I)
+
+
+# 광고주 채널이 아닌 곳의 영상은 광고 표시가 분명할 때만, 그리고 옛 광고 모음·광고 소개 채널은 뺀다
+ADW_STRONG = re.compile(r"TVCF|TV\s?CF|광고\s?영상|캠페인\s?(영상|필름)|브랜드\s?필름|Brand ?Film|\d+초\s?광고", re.I)
+ARCHIVE = re.compile(r"archive|아카이브|광고로\s?보는|광고홍보|추억|옛날|레전드\s?광고|모음|cf\s?외|\b(19[5-9]\d|200\d|201\d|202[0-4])\b|[5-9]0년대", re.I)
+
+
+def is_ad(title, ch, brand, dur=None):
+    if brand:
+        return ad_film(title, dur, True)
+    return bool(ADW_STRONG.search(title)) and ad_film(title, dur) and not ARCHIVE.search(title + " " + ch) and not yt.NOT_BRAND_CH.search(ch)
+
+
+def ad_film(title, dur=None, brand=False):
+    """광고 영상인가. 광고 표시(TVCF·30초·본편…)가 있거나, 광고주 공식 채널의 3분 이하 영상이면서 콘텐츠물이 아닌 것."""
+    if NOT_AD.search(title):
+        return False
+    if ADW.search(title):
+        return not re.search(r"cf\s?촬영|비하인드|메이킹|예고편", title, re.I)
+    return bool(brand) and not NOT_FILM.search(title) and (dur is None or dur <= 180)
+
+
 NOT_AD = re.compile(r"광고\s?X|광고\s?아님|광고 들어온|공익광고|리뷰|리액션|반응", re.I)
 HANGUL = re.compile(r"[가-힣]")
 
@@ -112,6 +141,46 @@ def upload_date(pub, now):
     return (now - timedelta(hours=h)).strftime("%Y-%m-%d")
 
 
+def verified(v):
+    return "VERIFIED" in json.dumps(v.get("ownerBadges") or [])
+
+
+def recheck(M, items, cur):
+    """예전 기준으로 담긴 것 정리: 제목으로 먼저 거르고, 채널 이름(cn)이 없는 것은 조회수 많은 순으로 확인해 공식 채널이 아니면 뺀다."""
+    n0 = len(M)
+    for pool in (M, items):
+        for k in list(pool):
+            x = pool[k]
+            if pool is items and x.get("kind") != "ad":
+                continue
+            b = x["ch"] if x.get("ch") in BRANDS else None
+            if not is_ad(x.get("t") or "", x.get("cn") or x.get("ch") or "", b):
+                del pool[k]
+    todo = sorted({k: 1 for p in (M, items) for k, x in p.items()
+                   if not x.get("cn") and x.get("ch") in BRANDS and (p is M or x.get("kind") == "ad")}, key=lambda k: -cur.get(k, 0))
+    from concurrent.futures import ThreadPoolExecutor
+    batch = todo[:400]
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        info = list(ex.map(yt.oembed, batch))
+    seen = len(batch)
+    if batch and not any(info):
+        print("disc recheck: 채널 확인 응답 없음, 다음에 다시"); return
+    for k, o in zip(batch, info):
+        for pool in (M, items):
+            x = pool.get(k)
+            if not x:
+                continue
+            if o is None:                       # 비공개·삭제됐거나 응답이 없음: 다음에 다시
+                x["miss"] = int(x.get("miss") or 0) + 1
+                if x["miss"] >= 3:
+                    del pool[k]
+            elif brand_of(o["ch"], strict=False) != x["ch"]:
+                del pool[k]
+            else:
+                x["cn"] = o["ch"][:40]; x.pop("miss", None)
+    print("disc recheck: adMonth", n0, "->", len(M), "| 채널 확인", seen, "/", len(todo))
+
+
 def main():
     live = json.load(open("live.json", encoding="utf-8"))
     now = datetime.now(KST)
@@ -127,6 +196,7 @@ def main():
     M = live.get("adMonth") or {}
     cutoff = (now - timedelta(days=31)).strftime("%Y-%m-%d")
     M = {k: v for k, v in M.items() if v.get("ud", "") >= cutoff}
+    recheck(M, d["items"], (live.get("views") or {}).get("cur") or {})
     found = 0
     for q, kind in [(q, "gen") for q in GEN_Q] + [(q, "ad") for q in AD_Q]:
         if time.time() - t0 > 90:
@@ -142,9 +212,11 @@ def main():
                 continue
             if not (HANGUL.search(title) or HANGUL.search(ch)) or KIDS.search(title + " " + ch):
                 continue
-            b = brand_of(ch)
-            if b or (ADW.search(title) and not NOT_AD.search(title)):
+            b = brand_of(ch, verified(v))
+            if is_ad(title, ch, b, yt.secs(txt(v.get("lengthText")))):
                 k = "ad"
+            elif b:
+                k = None      # 광고주 채널이지만 광고 영상은 아닌 콘텐츠
             elif kind == "gen":
                 k = "gen"
             else:
@@ -153,8 +225,8 @@ def main():
                 continue
             h = hours_ago(pub)
             if k == "ad":
-                M[vid] = {"t": title[:80], "ch": brand_of(ch) or ch[:40], "ud": now.strftime("%Y-%m-%d")}
-            it = d["items"].get(vid) or {"t": title[:80], "ch": ch[:40], "fmt": "영상", "kind": k,
+                M[vid] = {"t": title[:80], "ch": b or ch[:40], "cn": ch[:40], "ud": upload_date(pub, now) or now.strftime("%Y-%m-%d")}
+            it = d["items"].get(vid) or {"t": title[:80], "ch": (b if k == "ad" and b else ch)[:40], "cn": ch[:40], "fmt": "영상", "kind": k,
                                          "since0": h is not None and h < since_midnight}
             d["items"][vid] = it
             found += 1
@@ -176,7 +248,7 @@ def main():
             if vid in d["items"] or not HANGUL.search(title) or KIDS.search(title):
                 continue
             ch = channel_of(vid)
-            if KIDS.search(ch) or brand_of(ch) or ADW.search(title):
+            if KIDS.search(ch) or brand_of(ch, strict=False) or ADW_STRONG.search(title):
                 continue
             d["items"][vid] = {"t": re.sub(r"#\S+", "", title).strip()[:80], "ch": ch[:40], "fmt": "쇼츠", "kind": "gen", "since0": False}
             found += 1
@@ -191,14 +263,16 @@ def main():
         for v in walk(j, "videoRenderer", [])[:10]:
             vid, title, ch = v.get("videoId"), txt(v.get("title")), txt(v.get("ownerText"))
             pub = txt(v.get("publishedTimeText"))
-            if not vid or "스트리밍" in pub or brand_of(ch) != b:
+            if not vid or "스트리밍" in pub or brand_of(ch, verified(v)) != b:
+                continue
+            if not is_ad(title, ch, b, yt.secs(txt(v.get("lengthText")))):
                 continue
             h = hours_ago(pub)
             ud = upload_date(pub, now)
             if ud:
-                M[vid] = {"t": title[:80], "ch": b, "ud": ud}
+                M[vid] = {"t": title[:80], "ch": b, "cn": ch[:40], "ud": ud}
             if h is not None and h <= 24 * 7 and vid not in d["items"]:
-                d["items"][vid] = {"t": title[:80], "ch": b, "fmt": "영상", "kind": "ad",
+                d["items"][vid] = {"t": title[:80], "ch": b, "cn": ch[:40], "fmt": "영상", "kind": "ad",
                                    "since0": h < since_midnight}
                 found += 1
     # keep the list bounded: newest first discovered are kept

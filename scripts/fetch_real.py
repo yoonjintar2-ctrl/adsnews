@@ -205,6 +205,35 @@ def names_for(ctx):
     return names
 
 
+FORM = re.compile(r"\b(full|short|main|teaser)\s*(ver|version|film)|\b\d{1,2}\s?(s|sec|초)\b|tvcf|풀\s?버전|가로형|세로형|본편", re.I)
+LIVE = {}
+
+
+def brand_form(c, names):
+    """모회사·계열 채널에 올라온 광고 영상(예: '소노호텔앤리조트'의 '[이수지X비발디파크] … (Full ver.)').
+    제목에 브랜드 이름과 광고 판형 표시가 함께 있고, 짧고, 최근이며, 실제로 널리 집행돼 조회수가 붙은 것만."""
+    title, ch, d = c.get("title") or "", c.get("ch") or "", c.get("dur")
+    tl = yt.norm(title)
+    return bool(any(len(n) >= 3 and n in tl for n in names) and FORM.search(title) and d and d <= 120 and (c.get("views") or 0) >= 30000
+                and c.get("days") is not None and c["days"] <= 60 and not NEG_STRONG.search(title) and not NEWS_CH.search(ch) and not yt.NOT_BRAND_CH.search(ch))
+
+
+def pool_videos(names):
+    """live.json 이 모아 둔 '광고주 공식 채널의 최근 31일 영상' 가운데 이 브랜드 것(검색에 안 걸리는 본편을 찾는다)."""
+    cur = (LIVE.get("views") or {}).get("cur") or {}
+    now, out = datetime.now(KST).date(), []
+    for vid, x in list((LIVE.get("adMonth") or {}).items()):
+        if not x.get("cn") or yt.norm(x.get("ch")) not in names:
+            continue
+        try:
+            days = (now - datetime.strptime(x.get("ud", ""), "%Y-%m-%d").date()).days
+        except ValueError:
+            days = None
+        out.append({"id": vid, "title": x.get("t") or "", "ch": x["cn"], "verified": True, "dur": None, "views": cur.get(vid) or 0,
+                    "ago": "%s일 전" % days if days is not None else "", "days": days, "live": False})
+    return out
+
+
 def score(c, names, qtok):
     title, ch = c.get("title") or "", c.get("ch") or ""
     tl = yt.norm(title)
@@ -229,14 +258,24 @@ def score(c, names, qtok):
     if days is not None:
         s += 8 if days <= 45 else -25 if days > 365 else -10 if days > 120 else 0
     s += min(6, int(math.log10((c.get("views") or 0) + 1)))
-    ok = (off and s >= 35) or (trade and s >= 45) or \
-         (s >= 62 and not NEG_STRONG.search(title) and not NEWS_CH.search(ch) and (d is None or d <= 420))
+    form = not off and brand_form(c, names)
+    if form:
+        s += 20
+    ok = (off and s >= 35) or (trade and s >= 45) or (form and s >= 55) or \
+         (s >= 72 and not NEG_STRONG.search(title) and not NEWS_CH.search(ch) and (d is None or d <= 420))
     return s, off, ok
 
 
-def has_must(c, must):
+def has_must(c, must, names=(), qtok=()):
+    """영상 제목에 must 낱말이 다 있나. 광고주 쪽 최근 영상은 이름을 다르게 붙이는 일이 많아(기사 '위시 테일' ↔ 영상 'WISHING STAR')
+    브랜드 이름 말고 다른 검색어(모델 이름 등)가 제목에 하나라도 있으면 통과시킨다."""
     hay = yt.norm((c.get("title") or "") + " " + (c.get("ch") or ""))
-    return all(yt.norm(m) in hay for m in (must or []) if yt.norm(m))
+    if all(yt.norm(m) in hay for m in (must or []) if yt.norm(m)):
+        return True
+    if c.get("days") is None or c["days"] > 60 or not (yt.is_official(c.get("ch"), names, c.get("verified")) or brand_form(c, names)):
+        return False
+    tl = yt.norm(c.get("title"))
+    return any(t in tl for t in qtok if not any(t in n or n in t for n in names))
 
 
 def pick_video(q, must, ctx):
@@ -247,9 +286,10 @@ def pick_video(q, must, ctx):
     except Exception as e:
         print("  검색 실패", str(e)[:100])
         return None, None
-    rows = []
+    rows, ids = [], {c["id"] for c in res}
+    res += [c for c in pool_videos(names) if c["id"] not in ids]
     for c in res:
-        if not has_must(c, must):
+        if not has_must(c, must, names, qtok):
             continue
         s, off, ok = score(c, names, qtok)
         rows.append(dict(c, s=s, off=off, ok=ok))
@@ -464,7 +504,13 @@ def fill_real(R, ctx):
         if not vid:
             a_url = R.get("alt") if src.startswith("ytsearch:") else src
             if a_url and a_url.startswith("http"):
-                art = load_article(a_url)
+                try:
+                    art = load_article(a_url)
+                except Exception:
+                    if not ctx.get("photo"):
+                        raise
+                    st["net"] = False      # 매체가 접속을 막음(403 등): 같은 기사의 포털 사진을 쓴다
+                    art = {"imgs": [ctx["photo"]], "vids": [], "site": site_name(a_url), "title": "", "url": a_url}
                 # 기사에 박힌 영상이 이 광고가 맞는지(제목·채널에 must·브랜드·검색어가 있는지) 확인하고 쓴다
                 want = [yt.norm(m) for m in (R.get("must") or [])] + list(names) + qtokens(src[9:] if src.startswith("ytsearch:") else "")
                 for v in art["vids"]:
@@ -541,10 +587,23 @@ def collect_reacts(D, live):
     """오늘의 캠페인(과 사설) 영상의 인기 댓글을 live.json['reactsPool'] 에 모아 둔다. 편집자가 여기서 골라 싣는다."""
     pool = live.get("reactsPool") or {}
     want = {}
-    feat = next((c for c in D.get("campaigns") or [] if c.get("feature")), None)
-    for label, R in (("feature", (feat or {}).get("real")), ("brief", (D.get("brief") or {}).get("real"))):
-        if isinstance(R, dict) and R.get("vid") and not R.get("bad"):
+    camps = D.get("campaigns") or []
+    feat = next((c for c in camps if c.get("feature")), None)
+
+    def add(label, R, extra=0):
+        if not isinstance(R, dict) or R.get("bad"):
+            return
+        if R.get("vid"):
             want.setdefault(R["vid"], {"for": label, "title": R.get("title", ""), "channel": R.get("channel", "")})
+            # 같은 채널이 올린 같은 캠페인의 다른 편(본편 댓글이 닫혀 있을 때 대신)
+            for c in [c for c in R.get("cands") or [] if c.get("id") != R["vid"] and c.get("ch") == R.get("channel")
+                      and (yt.ago_days(c.get("ago")) or 999) <= 45][:extra]:
+                want.setdefault(c["id"], {"for": label, "title": c.get("t", ""), "channel": c.get("ch", "")})
+    add("feature", (feat or {}).get("real"), 2)
+    add("brief", (D.get("brief") or {}).get("real"), 1)
+    i = camps.index(feat) if feat else -1
+    for c in camps[i + 1:i + 5]:
+        add("camp", c.get("real"))
     now = datetime.now(KST)
     out, changed = {}, False
     for vid, m in want.items():
@@ -689,13 +748,22 @@ def targets(docs):
         for part in ("editorial", "trend"):
             R = (X.get(part) or {}).get("real")
             out.append((k, R, {"brand": (R or {}).get("brand")}))
-    return [(k, R, ctx) for k, R, ctx in out if isinstance(R, dict) and R.get("from")]
+    photos = {x.get("url"): x["photo"] for x in camps + (D.get("live") or []) if str(x.get("photo") or "").startswith("http")}
+    out = [(k, R, ctx) for k, R, ctx in out if isinstance(R, dict) and R.get("from")]
+    for _, R, ctx in out:
+        ctx["photo"] = photos.get(R.get("alt")) or photos.get(R["from"])
+    return out
 
 
 def main():
     files = {k: os.path.join(ROOT, k) for k in ("data.json", "jipiltae.json", "gemini.json")}
     docs = {k: json.load(open(p, encoding="utf-8")) for k, p in files.items() if os.path.exists(p)}
     changed = set()
+    lp = os.path.join(ROOT, "live.json")
+    try:
+        LIVE.update(json.load(open(lp, encoding="utf-8")))
+    except Exception as e:
+        print("live.json 읽기 실패", str(e)[:80])
     for k, R, ctx in targets(docs):
         try:
             if fill_real(R, ctx):
@@ -711,7 +779,6 @@ def main():
     for k in changed:
         json.dump(docs[k], open(files[k], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("저장:", k)
-    lp = os.path.join(ROOT, "live.json")
     try:
         live = json.load(open(lp, encoding="utf-8"))
         if collect_reacts(D, live):

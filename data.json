@@ -364,8 +364,11 @@
     ],
     "alt": "https://www.news1.kr/industry/hotel-tourism/6401228",
     "caption": "비발디파크 겨울 숏폼 속 '동장군' 이수지",
-    "tries": 6,
-    "err": "통신: HTTP Error 403: Forbidden"
+    "brand": "비발디파크",
+    "aka": [
+     "소노호텔앤리조트",
+     "소노인터내셔널"
+    ]
    },
    "photo": "https://news.nateimg.co.kr/orgImg/hr/2026/12/29/news-p.v1.20261229.5ca12714bfac48fc928d2844d2678e06_P1.jpg"
   },
@@ -1034,32 +1037,12 @@
    ],
    "color": "#002c5f",
    "real": {
-    "from": "ytsearch:현대 위시 테일 구교환 도경수",
+    "from": "https://www.youtube.com/watch?v=zbUQPIL-bEM",
     "must": [
      "위시"
     ],
     "alt": "https://www.getnews.co.kr/news/articleView.html?idxno=889222",
-    "caption": "현대차 '현대 위시 테일'",
-    "done": "ytsearch:현대 위시 테일 구교환 도경수",
-    "img": "img/real/8fd0855b9b09.jpg",
-    "link": "https://www.getnews.co.kr/news/articleView.html?idxno=889222",
-    "credit": "글로벌경제신문",
-    "title": "현대차, 영상·음원·차량 콘텐츠 연계 연말 브랜드 캠페인 전개",
-    "src": "article",
-    "w": 600,
-    "h": 337,
-    "cands": [
-     {
-      "id": "v24wmCAXLUA",
-      "t": "[현대자동차] 연말연시 캠페인 ‘현대 위시 테일’ 시작｜26.12.02.",
-      "ch": "모빌리티인박스",
-      "dur": 47,
-      "v": 95,
-      "ago": "3주 전",
-      "s": 48,
-      "off": false
-     }
-    ]
+    "caption": "현대차 '현대 위시 테일'"
    }
   }
  ],

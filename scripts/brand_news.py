@@ -65,8 +65,22 @@ def dedupe_stories(items, brand):
     return kept
 
 
+# 광고·브랜드 소식이 아닌 것: 구단 경기 기사, 주가 시황, 인사·부고·사진 기사
+OFF_TOPIC = re.compile(r"리바운드|게임\s?노트|게임\s?리포트|KOVO|WKBL|KBL|V리그|남자부|여자부|배구|농구|e스포츠|LCK|월즈|롤드컵|솔로랭크|블로킹|연승|연패|득점|위닝|女단식|男단식|라미레스|"
+                       r"시황|특징주|급등|급락|주가는|주가\s?(상승|하락|약세|강세)|마감시황|장외|시그널\]|업앤다운|기록…|\d원\s?기록|상승세?$|보유\s?비율|지분율|주식등|회사채|채무보증|"
+                       r"\[인사\]|\[부고\]|\[포토\]|\[프로필\]|\(사진=|TOP\s?\d")
+
+
+def off_topic(t):
+    return bool(OFF_TOPIC.search(t)) and not re.search(r"스폰서|후원|유니폼|협업|캠페인|광고|마케팅|팝업", t)
+
+
+# 이름이 흔한 낱말이라 엉뚱한 기사가 잡히는 브랜드: 검색어와 제목에 있어야 할 말
+SPECIAL = {"미니": ('"MINI" (쿠퍼 OR BMW OR 미니코리아)', r"\bMINI\b|미니\s?(쿠퍼|코리아|컨트리맨|에이스맨)")}
+
+
 def fetch(brand):
-    q = urllib.parse.quote('"%s" when:14d' % brand)
+    q = urllib.parse.quote((SPECIAL[brand][0] if brand in SPECIAL else '"%s"' % brand) + " when:14d")
     url = "https://news.google.com/rss/search?q=%s&hl=ko&gl=KR&ceid=KR:ko" % q
     x = urllib.request.urlopen(urllib.request.Request(url, headers=HDR), timeout=10).read().decode("utf-8", "replace")
     out, seen = [], set()
@@ -84,11 +98,13 @@ def fetch(brand):
         except Exception:
             continue
         norm = re.sub(r"\W", "", t)[:40]
-        if not t or norm in seen:
+        if not t or norm in seen or off_topic(t):
+            continue
+        if brand in SPECIAL and not re.search(SPECIAL[brand][1], t):
             continue
         seen.add(norm)
         out.append({"ts": dt.isoformat(), "date": dt.strftime("%m.%d"), "title": t[:120], "url": u.strip(), "src": s[:30],
-                    "hit": key in re.sub(r"\s", "", t).lower()})
+                    "hit": brand in SPECIAL or key in re.sub(r"\s", "", t).lower()})
     # headlines that name the brand first, then newest
     out.sort(key=lambda o: o["ts"], reverse=True)
     out.sort(key=lambda o: not o["hit"])
@@ -132,7 +148,8 @@ def main():
         except Exception as e:
             print("bnews", b, "failed:", e)
     for b, v in B.items():  # 예전에 받아 둔 목록도 같은 사안 중복을 걷어 낸다
-        v["items"] = dedupe_stories(v.get("items") or [], b)
+        v["items"] = [o for o in dedupe_stories(v.get("items") or [], b) if not off_topic(o.get("title", ""))
+                      and (b not in SPECIAL or re.search(SPECIAL[b][1], o.get("title", "")))]
     live["bnews"] = B
     json.dump(live, open("live.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("bnews: refreshed", n, "brands, total", len(B))

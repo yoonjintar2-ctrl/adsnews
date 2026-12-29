@@ -2501,12 +2501,11 @@ function boot(D){ try{renderLunch(D)}catch(e){} setTimeout(function(){try{window
   // 새 판이 올라오면 다시 불러온다. 단 '더 새것'일 때만(배포 중 CDN 노드마다 옛 파일·새 파일이 번갈아 와서 계속 새로 고침되던 문제, 10/26) · 다시 불러와도 보던 위치 유지
   function newer(a,b){return !!a&&(!b||String(a)>String(b))}
   function reloadKeep(){try{sessionStorage.setItem('ads-y',String(window.pageYOffset||0))}catch(e){}location.reload()}
-  if(!window.__ED)setInterval(function(){get('data.json').then(function(D){if(cur&&newer(D.updatedAt,cur))reloadKeep()}).catch(function(){});
-    get('jipiltae.json').then(function(J){if(newer(J.updatedAt,curJp))reloadKeep()}).catch(function(){});
-    get('grok.json').then(function(G){if(newer(G.updatedAt,window.__curGk))reloadKeep()}).catch(function(){});
-    get('debate.json').then(function(B){if(newer(B.updatedAt,window.__curDb))reloadKeep()}).catch(function(){});
-    get('gemini.json').then(function(G){if(newer(G.updatedAt,window.__curGm))reloadKeep()}).catch(function(){})},60000);
-  if(!window.__ED)setInterval(function(){get('live.json').then(function(L){if(newer(L.updatedAt,curLive)&&window.__renderX){curLive=L.updatedAt;window.__renderX(L)}}).catch(function(){})},30000);
+  // 작은 ver.json(갱신 시각만)을 1분마다 보고, 시각이 바뀐 파일만 다시 받는다. 화면이 가려져 있으면 쉬고, 다시 보이면 바로 확인한다(12/30)
+  function checkVer(){if(document.hidden)return;get('ver.json').then(function(V){
+    if((cur&&newer(V.data,cur))||(curJp&&newer(V.jipiltae,curJp))||(window.__curGk&&newer(V.grok,window.__curGk))||(window.__curGm&&newer(V.gemini,window.__curGm))){reloadKeep();return}
+    if(newer(V.live,curLive))get('live.json').then(function(L){if(newer(L.updatedAt,curLive)&&window.__renderX){curLive=L.updatedAt;window.__renderX(L)}}).catch(function(){})}).catch(function(){})}
+  if(!window.__ED){setInterval(checkVer,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checkVer()})}
 })();
 /* 지난 호 보기: 날짜줄의 ‹ 제N호 › 와 지난 호 목록 */
 onData(function(){
