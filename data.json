@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-31T06:35:00+09:00",
- "updatedLabel": "12월 31일(목) 06:35",
+ "updatedAt": "2026-12-31T06:25:00+09:00",
+ "updatedLabel": "12월 31일(목) 06:25",
  "nextUpdate": "2026-12-31T07:05:00+09:00",
  "live": [
   {
@@ -308,7 +308,8 @@
    "src": "article",
    "w": 600,
    "h": 362,
-   "done": "https://view.asiae.co.kr/article/2026123012535687649"
+   "done": "https://view.asiae.co.kr/article/2026123012535687649",
+   "ok": true
   }
  },
  "campaigns": [
@@ -352,8 +353,26 @@
     "src": "yt",
     "w": 1280,
     "h": 720,
-    "done": "https://www.youtube.com/watch?v=2ISVHFxci5U"
-   }
+    "done": "https://www.youtube.com/watch?v=2ISVHFxci5U",
+    "ok": true
+   },
+   "reacts": [
+    {
+     "t": "자꾸만 좋은 일이 생기는 커피, 오늘 딱 어울리는 말이에요!!",
+     "src": "유튜브 댓글",
+     "url": "https://www.youtube.com/watch?v=2ISVHFxci5U"
+    },
+    {
+     "t": "저도 주인공이 되고 싶어요",
+     "src": "유튜브 댓글",
+     "url": "https://www.youtube.com/watch?v=2ISVHFxci5U"
+    },
+    {
+     "t": "스타벅스 짱!",
+     "src": "유튜브 댓글",
+     "url": "https://www.youtube.com/watch?v=2ISVHFxci5U"
+    }
+   ]
   },
   {
    "tags": [
@@ -393,7 +412,8 @@
     "src": "yt",
     "w": 1280,
     "h": 720,
-    "done": "https://www.youtube.com/watch?v=Wn7QqfUxRcM"
+    "done": "https://www.youtube.com/watch?v=Wn7QqfUxRcM",
+    "ok": true
    },
    "photo": "https://cdn.apnews.kr/news/thumbnail/202612/3054707_89735_349_v150.jpg"
   },
